@@ -82,18 +82,18 @@ export function Hero() {
       <div className="v3-wrap v3-hero-copy">
         <div className="v3-label v3-live">3 slots open this month · Currently accepting</div>
 
-        {/* The {' '} before <br /> is deliberate: the headline must extract as
-            "Idea to launch in three weeks." (SEO lock, Phase 15.2). A line break
-            carries no whitespace of its own, so without it a plain-text reader
-            gets "launchin". */}
+        {/* Owner-approved H1 (2026-12-05, Phase 19.8), replacing "Idea to launch in
+            three weeks.". The {' '} before <br /> is deliberate: a line break carries
+            no whitespace of its own, so without it a plain-text reader (Google, AI
+            crawlers) would get "AI-firstsoftware". */}
         <h1 className="v3-display v3-hero-h1">
-          Idea to launch{' '}
+          The AI-first{' '}
           <br />
-          in{' '}<span className="v3-accent">three weeks.</span>
+          <span className="v3-accent">software studio.</span>
         </h1>
 
         <p className="v3-lead v3-hero-lead">
-          Verelios Labs is a Govind Nagar, Kanpur–based studio of website, app and custom software developers — building for local Kanpur businesses and founders across India who need to move now, not next quarter.
+          Websites, apps, ERP and AI consulting for businesses across India.
         </p>
 
         <div className="v3-cta-row v3-hero-ctas">
@@ -131,6 +131,12 @@ export function Hero() {
           <li>{CHECK}No upfront payment</li>
           <li>{CHECK}Usually replies in under an hour</li>
         </ul>
+
+        {/* The former hero lead, kept word for word: it is the homepage's entity
+            line for Google and AI search (who we are, where, for whom). */}
+        <p className="v3-hero-about">
+          Verelios Labs is a Govind Nagar, Kanpur–based studio of website, app and custom software developers — building for local Kanpur businesses and founders across India who need to move now, not next quarter.
+        </p>
       </div>
 
       <div className="v3-wrap">

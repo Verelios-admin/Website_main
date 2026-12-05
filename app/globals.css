@@ -3570,3 +3570,21 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
 @media (max-width: 640px) {
   .wa-float { right: 16px !important; bottom: 16px !important; }
 }
+
+/* Hero copy, owner-approved 2026-12-05: a one-line sub-head under the H1, and the
+   former lead kept below the buttons as a quieter "about" line. */
+.v3-hero .v3-hero-lead {
+  font-size: clamp(19px, 1.75vw, 24px);
+  line-height: 1.4;
+  color: var(--v-ink);
+  max-width: none;
+}
+.v3-hero-about {
+  margin: 30px auto 0;
+  max-width: 62ch;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--v-meta);
+  text-align: center;
+  text-wrap: pretty;
+}
