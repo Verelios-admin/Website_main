@@ -28,9 +28,11 @@ export function StickyCTA() {
         right: 0,
         bottom: 0,
         zIndex: 40,
-        background: 'var(--color-surface-black)',
-        color: '#fff',
-        borderTop: '1px solid rgba(255,255,255,0.08)',
+        background: 'rgba(255,255,255,0.96)',
+        color: 'var(--v-ink)',
+        borderTop: '1px solid var(--v-hair)',
+        boxShadow: '0 -12px 30px -24px rgba(29,28,26,0.4)',
+        backdropFilter: 'saturate(160%) blur(12px)',
         animation: 'cta-slide 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards',
       }}
     >
@@ -55,7 +57,7 @@ export function StickyCTA() {
               width: 8,
               height: 8,
               borderRadius: '50%',
-              background: 'var(--color-primary-on-dark)',
+              background: 'var(--v-ember)',
               flexShrink: 0,
             }}
           />
@@ -71,7 +73,7 @@ export function StickyCTA() {
             }}
           >
             <strong style={{ fontWeight: 600 }}>Free mockup in 48 hours</strong>{' '}
-            <span style={{ color: 'rgba(255,255,255,0.55)' }} className="sticky-cta-tail">
+            <span style={{ color: 'var(--v-meta)' }} className="sticky-cta-tail">
               — no commitment needed.
             </span>
           </p>
@@ -102,7 +104,7 @@ export function StickyCTA() {
               // grows around it, so the look is unchanged and the tap area is not.
               background: 'transparent',
               border: 0,
-              color: 'rgba(255,255,255,0.6)',
+              color: 'var(--v-meta)',
               width: 44,
               height: 44,
               display: 'inline-flex',

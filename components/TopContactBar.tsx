@@ -59,9 +59,9 @@ export function TopContactBar() {
         // hairline is an inset shadow instead of a border so it adds 0 to
         // offsetHeight (border would make it 37px and reintroduce a 1px shift).
         height: 36,
-        background: '#050507',
-        boxShadow: 'inset 0 -1px 0 rgba(255,255,255,0.06)',
-        color: 'rgba(255,255,255,0.78)',
+        background: 'var(--v-sand)',
+        boxShadow: 'inset 0 -1px 0 var(--v-hair)',
+        color: 'var(--v-body)',
         fontSize: 13,
         letterSpacing: '-0.005em',
       }}
@@ -128,7 +128,7 @@ export function TopContactBar() {
               <span>contact@verelios.com</span>
             </a>
             <span className="tcb-sep tcb-hidden-sm" aria-hidden="true">·</span>
-            <span className="tcb-item tcb-hidden-sm" style={{ color: 'rgba(255,255,255,0.5)' }}>
+            <span className="tcb-item tcb-hidden-sm" style={{ color: 'var(--v-meta)' }}>
               <span
                 style={{
                   display: 'inline-block',

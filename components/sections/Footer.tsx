@@ -15,19 +15,7 @@ function SocialIcon({
       aria-label={label}
       target="_blank"
       rel="noopener noreferrer"
-      className="press"
-      style={{
-        width: 34,
-        height: 34,
-        borderRadius: '50%',
-        background: '#fff',
-        border: '1px solid var(--color-hairline)',
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        color: 'var(--color-ink)',
-        textDecoration: 'none',
-      }}
+      className="press v3-social"
     >
       {children}
     </a>
@@ -97,19 +85,11 @@ const COLS = [
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer style={{ background: 'var(--color-canvas-parchment)', color: 'var(--color-ink)', padding: '64px 32px 32px' }}>
-      <div className="wrap">
-        <div
-          className="footer-grid"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1.4fr 1fr 1fr 1fr 1fr',
-            gap: 32,
-            marginBottom: 36,
-          }}
-        >
+    <footer className="v3-footer">
+      <div className="v3-footer-card">
+        <div className="v3-footer-grid">
           <div>
-            <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 14 }}>
+            <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
               <img
                 src="/verelios-mark-sm.png"
                 alt="Verelios Labs"
@@ -121,40 +101,32 @@ export function Footer() {
                 style={{
                   fontFamily: 'var(--font-display)',
                   fontWeight: 600,
-                  fontSize: 17,
+                  fontSize: 18,
+                  letterSpacing: '-0.02em',
                 }}
               >
                 Verelios{' '}
-                <span style={{ color: 'var(--color-ink-muted-48)', fontWeight: 400 }}>Labs</span>
+                <span className="v3-brand-labs">Labs</span>
               </span>
             </div>
-            <p
-              style={{
-                color: 'var(--color-ink-muted-80)',
-                fontSize: 15,
-                lineHeight: 1.5,
-                maxWidth: 320,
-                margin: 0,
-              }}
-            >
+            <p className="v3-footer-intro">
               Website, app &amp; custom software developers in Govind Nagar, Kanpur — building websites, mobile apps and software that drive business growth for clients in Kanpur and across India.
             </p>
             <address
               style={{
-                marginTop: 18,
+                marginTop: 20,
                 fontStyle: 'normal',
-                fontSize: 14,
-                lineHeight: 1.6,
-                color: 'var(--color-ink-muted-80)',
+                fontSize: 14.5,
+                lineHeight: 1.65,
               }}
             >
-              <strong style={{ fontWeight: 600 }}>Verelios Labs</strong><br />
+              <strong style={{ fontWeight: 600, color: 'var(--v-ink)' }}>Verelios Labs</strong><br />
               126/103-1, Nand Lal Chauraha, B Block, Govind Nagar<br />
               Kanpur, Uttar Pradesh 208006, India<br />
               <a href="tel:+918299522798" style={{ color: 'inherit', textDecoration: 'none' }}>+91&nbsp;82995&nbsp;22798</a>
               {' · '}
               <a href="mailto:contact@verelios.com" style={{ color: 'inherit', textDecoration: 'none' }}>contact@verelios.com</a><br />
-              <span style={{ color: 'var(--color-ink-muted-48)' }}>Open 24 hours · Every day</span>
+              <span style={{ color: 'var(--v-meta)' }}>Open 24 hours · Every day</span>
             </address>
             <div style={{ marginTop: 22, display: 'flex', gap: 10, alignItems: 'center' }}>
               <SocialIcon href="https://www.linkedin.com/in/verelios-4a1483387/" label="LinkedIn">
@@ -188,31 +160,11 @@ export function Footer() {
 
           {COLS.map((col) => (
             <div key={col.head}>
-              <div
-                style={{
-                  fontFamily: 'var(--font-text)',
-                  fontSize: 13,
-                  fontWeight: 600,
-                  letterSpacing: '-0.005em',
-                  color: 'var(--color-ink)',
-                  marginBottom: 8,
-                }}
-              >
-                {col.head}
-              </div>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+              <div className="v3-footer-head">{col.head}</div>
+              <ul className="v3-footer-links">
                 {col.links.map(([l, href]) => (
-                  <li
-                    key={l}
-                    style={{
-                      fontSize: 15,
-                      lineHeight: 2.2,
-                      color: 'var(--color-ink-muted-80)',
-                    }}
-                  >
-                    <a href={href} style={{ color: 'inherit', textDecoration: 'none' }}>
-                      {l}
-                    </a>
+                  <li key={l}>
+                    <a href={href}>{l}</a>
                   </li>
                 ))}
               </ul>
@@ -220,35 +172,19 @@ export function Footer() {
           ))}
         </div>
 
-        <hr className="hair" />
-
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            gap: 24,
-            paddingTop: 22,
-            fontSize: 12,
-            color: 'var(--color-ink-muted-48)',
-            flexWrap: 'wrap',
-          }}
-        >
+        <div className="v3-footer-bottom">
           <div>© {year} Verelios Labs. All rights reserved. Made in India.</div>
           <div style={{ display: 'flex', gap: 22 }}>
-            <Link href="/privacy-policy" style={{ color: 'inherit', textDecoration: 'none' }}>
-              Privacy
-            </Link>
-            <Link href="/terms-of-service" style={{ color: 'inherit', textDecoration: 'none' }}>
-              Terms
-            </Link>
-            <Link href="/cookie-policy" style={{ color: 'inherit', textDecoration: 'none' }}>
-              Cookies
-            </Link>
+            <Link href="/privacy-policy">Privacy</Link>
+            <Link href="/terms-of-service">Terms</Link>
+            <Link href="/cookie-policy">Cookies</Link>
           </div>
         </div>
       </div>
 
+      {/* Giant wordmark rising out of the ember glow. Decorative: hidden from
+          assistive tech, and the brand name is already in the card above. */}
+      <div className="v3-wordmark" aria-hidden="true">VERELIOS</div>
     </footer>
   );
 }

@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { useGsap } from '@/hooks/useGsap';
 
 const FAQS = [
   {
@@ -56,91 +55,83 @@ const FAQS = [
   },
 ];
 
-function FaqItem({ q, a }: { q: string; a: ReactNode }) {
-  const [open, setOpen] = useState(false);
+const ARROW = (
+  <svg className="cta-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    <path d="M5 12h14" />
+    <path d="m13 6 6 6-6 6" />
+  </svg>
+);
+
+/* Every answer stays in the HTML while closed (it must match the FAQPage
+   JSON-LD in app/page.tsx word for word); only its row height animates. */
+function FaqItem({
+  q,
+  a,
+  i,
+  open,
+  onToggle,
+}: {
+  q: string;
+  a: ReactNode;
+  i: number;
+  open: boolean;
+  onToggle: () => void;
+}) {
   return (
-    <div className="faq-item">
-      <button className="faq-q press" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
+    <div className={'v3-acc-item' + (open ? ' open' : '')}>
+      <button
+        type="button"
+        id={`faq-q-${i + 1}`}
+        className="v3-acc-q v3c-faq-q"
+        onClick={onToggle}
+        aria-expanded={open}
+        aria-controls={`faq-a-${i + 1}`}
+      >
         <span>{q}</span>
-        <span
-          style={{
-            flexShrink: 0,
-            marginLeft: 16,
-            width: 28,
-            height: 28,
-            borderRadius: '50%',
-            background: open ? 'var(--color-ink)' : 'transparent',
-            color: open ? '#fff' : 'var(--color-ink)',
-            border: open ? '0' : '1px solid var(--color-hairline)',
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: 18,
-            lineHeight: 1,
-            transition: 'all 180ms ease-out',
-          }}
-        >
-          {open ? '−' : '+'}
-        </span>
+        <span className="v3-plus" aria-hidden="true" />
       </button>
-      <div className={'faq-a ' + (open ? 'open' : '')}>{a}</div>
+      <div className="v3-acc-a" id={`faq-a-${i + 1}`} role="region" aria-labelledby={`faq-q-${i + 1}`}>
+        <div>
+          <div className="v3-body v3c-faq-a">{a}</div>
+        </div>
+      </div>
     </div>
   );
 }
 
 export function FAQ() {
-  const ref = useGsap<HTMLElement>(({ gsap, scope }) => {
-    gsap.from(scope.querySelectorAll('.faq-head > *'), {
-      y: 20,
-      opacity: 0,
-      duration: 0.7,
-      ease: 'expo.out',
-      stagger: 0.08,
-      scrollTrigger: { trigger: scope, start: 'top 78%' },
-    });
-    gsap.from(scope.querySelectorAll('.faq-item'), {
-      y: 18,
-      opacity: 0,
-      duration: 0.6,
-      ease: 'expo.out',
-      stagger: 0.06,
-      scrollTrigger: { trigger: scope.querySelector('.faq-list'), start: 'top 80%' },
-    });
-  });
+  // One answer open at a time; every row starts closed.
+  const [openIdx, setOpenIdx] = useState<number | null>(null);
 
   return (
-    <section ref={ref} id="faq" className="tile" style={{ background: 'var(--color-canvas)' }}>
-      <div
-        className="wrap faq-wrap"
-        style={{
-          display: 'grid',
-          gridTemplateColumns: '340px 1fr',
-          gap: 64,
-          alignItems: 'start',
-        }}
-      >
-        <div className="faq-head">
-          <div className="eyebrow">FAQ</div>
-          <h2 className="display-section" style={{ marginTop: 16 }}>
+    <section id="faq" className="v3-section v3c-faq">
+      <div className="v3-wrap v3c-faq-grid">
+        <div className="v3c-faq-head">
+          <div className="v3-label">FAQ</div>
+          <h2 className="v3-h2">
             Things <br />
             founders ask.
           </h2>
-          <p className="lead" style={{ marginTop: 18, maxWidth: 320, fontSize: 18 }}>
+          <p className="v3-lead">
             Still curious? Send us a message — we usually reply within the hour.
           </p>
-          <div style={{ marginTop: 24 }}>
-            <a href="#contact" className="link-arrow">
-              Ask a question <span className="arrow">→</span>
-            </a>
-          </div>
+          <a href="#contact" className="v3-link v3c-faq-link">
+            Ask a question {ARROW}
+          </a>
         </div>
-        <div className="faq-list">
-          {FAQS.map((f) => (
-            <FaqItem key={f.q} q={f.q} a={f.a} />
+        <div className="v3c-faq-list">
+          {FAQS.map((f, i) => (
+            <FaqItem
+              key={f.q}
+              q={f.q}
+              a={f.a}
+              i={i}
+              open={openIdx === i}
+              onToggle={() => setOpenIdx((cur) => (cur === i ? null : i))}
+            />
           ))}
         </div>
       </div>
-
     </section>
   );
 }

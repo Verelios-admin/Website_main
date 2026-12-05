@@ -26,21 +26,27 @@ const DIRECTIONS_URL = 'https://www.google.com/maps/dir/?api=1&destination=26.45
 
 export function LocalMap({
   title = 'Verelios Labs office location — Govind Nagar, Kanpur',
+  tone = 'dark',
 }: {
   title?: string;
+  /** 'light' for the redesigned homepage (Phase 19); sub-pages stay 'dark' until Release 2. */
+  tone?: 'dark' | 'light';
 }) {
   const [loaded, setLoaded] = useState(false);
+  const light = tone === 'light';
+  const c = light
+    ? { border: 'var(--v-hair)', bg: 'linear-gradient(135deg, #fbe7dc, #efedf8)', icon: '#cf4014', strong: 'var(--v-ink)', soft: 'var(--v-body)', btnBorder: 'var(--v-hair-strong)', btnBg: '#fff', btnText: 'var(--v-ink)', linkBorder: 'var(--v-hair-strong)', linkText: 'var(--v-body)' }
+    : { border: 'rgba(255,255,255,0.1)', bg: 'linear-gradient(135deg, rgba(59,130,246,0.10), rgba(55,48,200,0.06))', icon: 'rgba(255,255,255,0.7)', strong: 'rgba(255,255,255,0.92)', soft: 'rgba(255,255,255,0.62)', btnBorder: 'rgba(255,255,255,0.22)', btnBg: 'rgba(255,255,255,0.07)', btnText: 'rgba(255,255,255,0.92)', linkBorder: 'rgba(255,255,255,0.14)', linkText: 'rgba(255,255,255,0.72)' };
 
   return (
     <div
       style={{
         borderRadius: 'var(--radius-lg)',
         overflow: 'hidden',
-        border: '1px solid rgba(255,255,255,0.1)',
+        border: `1px solid ${c.border}`,
         lineHeight: 0,
         position: 'relative',
-        background:
-          'linear-gradient(135deg, rgba(59,130,246,0.10), rgba(55,48,200,0.06))',
+        background: c.bg,
       }}
     >
       {loaded ? (
@@ -73,7 +79,7 @@ export function LocalMap({
             height="26"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="rgba(255,255,255,0.7)"
+            stroke={c.icon}
             strokeWidth="1.6"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -83,10 +89,10 @@ export function LocalMap({
             <circle cx="12" cy="10" r="3" />
           </svg>
 
-          <div style={{ fontSize: 15, color: 'rgba(255,255,255,0.92)', fontWeight: 600 }}>
+          <div style={{ fontSize: 15, color: c.strong, fontWeight: 600 }}>
             126/103-1, Nand Lal Chauraha, B Block, Govind Nagar
           </div>
-          <div style={{ fontSize: 13.5, color: 'rgba(255,255,255,0.62)' }}>
+          <div style={{ fontSize: 13.5, color: c.soft }}>
             Kanpur, Uttar Pradesh 208006
           </div>
 
@@ -99,9 +105,9 @@ export function LocalMap({
                 minHeight: 44,
                 padding: '11px 18px',
                 borderRadius: 999,
-                border: '1px solid rgba(255,255,255,0.22)',
-                background: 'rgba(255,255,255,0.07)',
-                color: 'rgba(255,255,255,0.92)',
+                border: `1px solid ${c.btnBorder}`,
+                background: c.btnBg,
+                color: c.btnText,
                 font: 'inherit',
                 fontSize: 14,
               }}
@@ -118,8 +124,8 @@ export function LocalMap({
                 minHeight: 44,
                 padding: '11px 18px',
                 borderRadius: 999,
-                border: '1px solid rgba(255,255,255,0.14)',
-                color: 'rgba(255,255,255,0.72)',
+                border: `1px solid ${c.linkBorder}`,
+                color: c.linkText,
                 fontSize: 14,
                 textDecoration: 'none',
               }}

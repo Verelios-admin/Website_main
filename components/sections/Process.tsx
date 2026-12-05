@@ -1,6 +1,6 @@
 'use client';
 
-import { useGsap } from '@/hooks/useGsap';
+import { useEffect, useRef, useState, type AnimationEvent, type KeyboardEvent } from 'react';
 
 const STEPS = [
   {
@@ -29,149 +29,185 @@ const STEPS = [
   },
 ];
 
+/* ---- Isometric stack geometry (SVG user units) ----
+   Four 2:1 isometric planes, step 1 on top. Planes are drawn bottom-first so
+   each one sits over the one below it, like sheets of paper. */
+const VB_W = 520;
+const VB_H = 470;
+const CX = 260;
+const HW = 236; // half-width of a plane
+const HH = 118; // half-height (2:1 isometric)
+const TOP = 34; // headroom for the planes that lift
+const GAP = 62; // vertical distance between planes
+const K = 1 / Math.sqrt(5);
+
+const planeY = (i: number) => TOP + HH + i * GAP;
+const planePoints = (cy: number) => `${CX - HW},${cy} ${CX},${cy - HH} ${CX + HW},${cy} ${CX},${cy + HH}`;
+/* Maps text onto the plane surface, running along its front-left edge. */
+const labelMatrix = (cy: number) => `matrix(${2 * K} ${K} ${-2 * K} ${K} ${CX - HW} ${cy})`;
+
+const ADVANCE_MS = 4500;
+
 export function Process() {
-  const ref = useGsap<HTMLElement>(({ gsap, scope }) => {
-    gsap.from(scope.querySelectorAll('.section-head > *'), {
-      y: 20,
-      opacity: 0,
-      duration: 0.8,
-      ease: 'expo.out',
-      stagger: 0.08,
-      scrollTrigger: { trigger: scope, start: 'top 75%' },
-    });
+  const [active, setActive] = useState(0);
+  // Auto-advance runs until the visitor hovers, focuses or clicks — then it
+  // stops for good. Reduced-motion visitors never get it.
+  const [auto, setAuto] = useState(true);
+  const [inView, setInView] = useState(false);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-    gsap.from(scope.querySelectorAll('.process-step'), {
-      y: 30,
-      opacity: 0,
-      duration: 0.7,
-      ease: 'expo.out',
-      stagger: 0.12,
-      scrollTrigger: { trigger: scope.querySelector('.process-grid'), start: 'top 80%' },
-    });
-
-    const line = scope.querySelector('.process-line') as HTMLElement | null;
-    if (line) {
-      gsap.fromTo(
-        line,
-        { scaleX: 0, transformOrigin: 'left center' },
-        {
-          scaleX: 1,
-          duration: 1.4,
-          ease: 'expo.out',
-          scrollTrigger: { trigger: scope.querySelector('.process-grid'), start: 'top 80%' },
-        }
-      );
+  useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      setAuto(false);
+      return;
     }
-  });
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver((entries) => setInView(entries.some((e) => e.isIntersecting)), {
+      threshold: 0.35,
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const stopAuto = () => {
+    if (auto) setAuto(false);
+  };
+
+  const select = (i: number) => {
+    setAuto(false);
+    setActive(i);
+  };
+
+  // The progress line under the open step IS the timer: when its fill
+  // animation ends, the next step opens. Pausing the animation pauses the cycle.
+  const onBarEnd = (e: AnimationEvent<HTMLSpanElement>) => {
+    if (e.animationName !== 'v3c-fill') return;
+    setActive((a) => (a + 1) % STEPS.length);
+  };
+
+  const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+    const last = STEPS.length - 1;
+    let next = -1;
+    if (e.key === 'ArrowDown') next = i === last ? 0 : i + 1;
+    else if (e.key === 'ArrowUp') next = i === 0 ? last : i - 1;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = last;
+    if (next < 0) return;
+    e.preventDefault();
+    btnRefs.current[next]?.focus();
+  };
+
+  const running = auto && inView;
 
   return (
-    <section
-      ref={ref}
-      id="process"
-      className="tile"
-      style={{ background: 'var(--color-surface-tile-1)', color: '#fff' }}
-    >
-      <div className="wrap">
-        <div className="section-head">
-          <div className="eyebrow eyebrow-on-dark">How it works</div>
-          <h2 className="display-section" style={{ color: '#fff' }}>
+    <section id="process" className="v3-section v3-chalk v3c-process">
+      <div className="v3-wrap">
+        <div className="v3-head">
+          <div className="v3-label">How it works</div>
+          <h2 className="v3-h2">
             First message to live launch <br />
-            <span style={{ color: 'rgba(255,255,255,0.6)' }}>in four steps.</span>
+            <span className="v3-accent">in four steps.</span>
           </h2>
-          <p className="lead lead-on-dark" style={{ marginTop: 6, maxWidth: 620 }}>
+          <p className="v3-lead v3c-process-lead">
             No surprises, no delays. You see progress every day, you approve every milestone, and you pay only as the work lands.
           </p>
         </div>
 
         <div
-          className="process-grid"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(4, 1fr)',
-            gap: 24,
-            position: 'relative',
-          }}
+          ref={rootRef}
+          className={'v3c-proc' + (running ? '' : ' is-paused')}
+          onPointerEnter={stopAuto}
+          onFocus={stopAuto}
         >
-          <div
-            className="process-line"
-            style={{
-              position: 'absolute',
-              left: '8%',
-              right: '8%',
-              top: 9,
-              height: 1,
-              background: 'rgba(255,255,255,0.15)',
-            }}
-          />
+          <div className="v3c-stack">
+            <svg viewBox={`0 0 ${VB_W} ${VB_H}`} aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="v3c-plane-grad" x1="0" y1="0.2" x2="1" y2="0.8">
+                  <stop offset="0" stopColor="#F08A5D" />
+                  <stop offset="0.5" stopColor="#CF4014" />
+                  <stop offset="1" stopColor="#7A2A12" />
+                </linearGradient>
+              </defs>
+              {STEPS.map((_, k) => {
+                const i = STEPS.length - 1 - k; // draw bottom plane first
+                const s = STEPS[i];
+                const cy = planeY(i);
+                const pts = planePoints(cy);
+                const cls =
+                  'v3c-plane' + (i === active ? ' is-active' : '') + (i < active ? ' is-above' : '');
+                return (
+                  <g key={s.n} className={cls} onClick={() => select(i)}>
+                    <polygon className="v3c-plane-base" points={pts} />
+                    <polygon className="v3c-plane-fill" points={pts} fill="url(#v3c-plane-grad)" />
+                    <path
+                      className="v3c-plane-edge"
+                      d={`M${CX - HW},${cy} L${CX},${cy - HH} L${CX + HW},${cy}`}
+                    />
+                    <g transform={labelMatrix(cy)}>
+                      <text className="v3c-plane-label is-faint" x="30" y="-18">{s.title}</text>
+                      <text className="v3c-plane-label is-lit" x="30" y="-18">{s.title}</text>
+                    </g>
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
 
-          {STEPS.map((s) => (
-            <div key={s.n} className="process-step" style={{ position: 'relative', paddingTop: 28 }}>
-              <span
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  width: 18,
-                  height: 18,
-                  borderRadius: '50%',
-                  background: 'var(--color-surface-tile-1)',
-                  border: '2px solid var(--color-primary-on-dark)',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <span
-                  style={{
-                    width: 6,
-                    height: 6,
-                    borderRadius: '50%',
-                    background: 'var(--color-primary-on-dark)',
-                  }}
-                />
-              </span>
-              <div style={{ display: 'flex', gap: 10, alignItems: 'baseline' }}>
-                <span className="step-num step-num-on-dark">{s.n}</span>
-                <span
-                  style={{
-                    fontFamily: 'var(--font-text)',
-                    fontSize: 12,
-                    color: 'rgba(255,255,255,0.5)',
-                    letterSpacing: '-0.01em',
-                  }}
-                >
-                  · {s.day}
-                </span>
-              </div>
-              <h3
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: 22,
-                  fontWeight: 600,
-                  letterSpacing: '-0.015em',
-                  margin: '10px 0 12px',
-                  color: '#fff',
-                }}
-              >
-                {s.title}
-              </h3>
-              <p
-                style={{
-                  fontFamily: 'var(--font-text)',
-                  fontSize: 15,
-                  lineHeight: 1.55,
-                  color: 'var(--color-body-muted)',
-                  letterSpacing: '-0.01em',
-                  margin: 0,
-                }}
-              >
-                {s.body}
-              </p>
-            </div>
-          ))}
+          <div className="v3c-steps">
+            {STEPS.map((s, i) => {
+              const open = i === active;
+              return (
+                <div key={s.n} className={'v3-acc-item v3c-step' + (open ? ' open' : '')}>
+                  <div className="v3c-step-head">
+                    <span className="v3c-step-meta">
+                      <span>{s.n}</span>
+                      <span>· {s.day}</span>
+                    </span>
+                    <h3 className="v3c-step-title">
+                      <button
+                        ref={(el) => {
+                          btnRefs.current[i] = el;
+                        }}
+                        type="button"
+                        id={`process-step-${i + 1}`}
+                        className="v3c-step-q"
+                        aria-expanded={open}
+                        aria-controls={`process-panel-${i + 1}`}
+                        onClick={() => select(i)}
+                        onKeyDown={(e) => onKey(e, i)}
+                      >
+                        {s.title}
+                        <span className="v3-plus" aria-hidden="true" />
+                      </button>
+                    </h3>
+                  </div>
+                  <div
+                    className="v3-acc-a"
+                    id={`process-panel-${i + 1}`}
+                    role="region"
+                    aria-labelledby={`process-step-${i + 1}`}
+                  >
+                    <div>
+                      <p className="v3-body v3c-step-body">{s.body}</p>
+                    </div>
+                  </div>
+                  {open && auto ? (
+                    <span
+                      key={`bar-${active}`}
+                      className="v3c-step-bar"
+                      style={{ animationDuration: `${ADVANCE_MS}ms` }}
+                      aria-hidden="true"
+                      onAnimationEnd={onBarEnd}
+                    />
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
-
     </section>
   );
 }

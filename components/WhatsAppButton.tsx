@@ -31,7 +31,6 @@ export function WhatsAppButton() {
     if (!visible && !shownRef.current) return;
 
     let cancelled = false;
-    let float: { kill: () => void } | null = null;
 
     import('gsap').then(({ default: gsap }) => {
       if (cancelled || !el) return;
@@ -45,12 +44,10 @@ export function WhatsAppButton() {
         { autoAlpha: 0, y: 16 },
         { autoAlpha: 1, y: 0, duration: 0.55, ease: 'expo.out' }
       );
-      float = gsap.to(el, { y: -4, duration: 2.2, yoyo: true, repeat: -1, ease: 'sine.inOut' });
     });
 
     return () => {
       cancelled = true;
-      if (float) float.kill();
     };
   }, [visible]);
 

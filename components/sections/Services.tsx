@@ -1,7 +1,4 @@
-'use client';
-
 import Link from 'next/link';
-import { useGsap } from '@/hooks/useGsap';
 
 // Mirrors the ten real service pages under /services, in roughly the order a
 // prospect encounters them. Every card links to a page that exists — the old list
@@ -70,58 +67,67 @@ const SERVICES = [
   },
 ];
 
-export function Services() {
-  const ref = useGsap<HTMLElement>(({ gsap, scope }) => {
-    gsap.from(scope.querySelectorAll('.section-head > *'), {
-      y: 20,
-      opacity: 0,
-      duration: 0.8,
-      ease: 'expo.out',
-      stagger: 0.08,
-      scrollTrigger: { trigger: scope, start: 'top 75%' },
-    });
-    gsap.from(scope.querySelectorAll('.service-card'), {
-      y: 32,
-      opacity: 0,
-      duration: 0.7,
-      ease: 'expo.out',
-      stagger: 0.08,
-      scrollTrigger: {
-        trigger: scope.querySelector('.six-up'),
-        start: 'top 80%',
-      },
-    });
-  });
-
+/* Line drawing beside the answer block (decorative): a mockup first, then the
+   30 / 30 / 40 milestone hops to launch, over a 21-tick "three weeks" ruler. */
+function EngagementArt() {
+  const ticks = [];
+  for (let i = 0; i <= 20; i++) {
+    const x = 48 + i * 11.6;
+    ticks.push(<line key={i} x1={x} y1={128} x2={x} y2={i % 7 === 0 ? 136 : 132} opacity={i % 7 === 0 ? 0.6 : 0.3} />);
+  }
   return (
-    <section
-      ref={ref}
-      id="services"
-      className="tile"
-      style={{ background: 'var(--color-canvas)' }}
-    >
-      <div className="wrap">
-        <div className="section-head">
-          <div className="eyebrow">What we do</div>
+    <svg className="v3-sv-art" viewBox="12 12 284 134" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="22" y="22" width="52" height="38" rx="5" />
+      <path d="M22 31h52" opacity="0.4" />
+      <circle cx="28" cy="26.5" r="1" fill="currentColor" stroke="none" />
+      <circle cx="32" cy="26.5" r="1" fill="currentColor" stroke="none" />
+      <circle cx="36" cy="26.5" r="1" fill="currentColor" stroke="none" />
+      <path d="M30 40h28M30 47h18" opacity="0.5" />
+      <path d="M48 60v52" strokeDasharray="2 4" />
+      <path d="M48 118H280" opacity="0.3" />
+      <path d="M48 118 Q 82 86 117 118" strokeDasharray="2 5" />
+      <path d="M117 118 Q 152 86 187 118" strokeDasharray="2 5" />
+      <path d="M187 118 Q 234 70 280 118" strokeDasharray="2 5" />
+      <circle cx="48" cy="118" r="3" fill="currentColor" />
+      <circle cx="117" cy="118" r="4" fill="var(--v-chalk)" />
+      <circle cx="187" cy="118" r="4" fill="var(--v-chalk)" />
+      <circle cx="280" cy="118" r="9" fill="var(--v-chalk)" />
+      <path d="M275.5 118.3l3 3 5.5-6" />
+      {ticks}
+    </svg>
+  );
+}
+
+export function Services() {
+  return (
+    <section id="services" className="v3-section v3-sv">
+      <div className="v3-wrap">
+        <div className="v3-head">
+          <div className="v3-label">What we do</div>
           {/* No count in the heading on purpose. "Seven practices" was left behind
               the moment the service list grew, the same way "38 reviews" and
               "10+ projects" did. Adding a service should not mean remembering to
               edit a headline. */}
-          <h2 className="display-section">
+          <h2 className="v3-h2">
             Everything we build. <br />
-            <span style={{ color: 'var(--color-ink-muted-48)' }}>One team, end-to-end.</span>
+            <span className="v3-a-quiet">One team, end-to-end.</span>
           </h2>
-          <p className="lead" style={{ marginTop: 6, maxWidth: 640 }}>
+          <p className="v3-lead">
             Comprehensive digital work — designed, engineered, and launched by the same people from first message to live release.
           </p>
-          {/* Front-loaded answer block. The homepage is the entity page for this
-              business, and until 2026-09-19 its longest paragraph in the first
-              third was 33 words — nothing an AI assistant could lift and
-              attribute. Every fact here already appears further down the
-              homepage (Pricing, Process, Hero, About). Keep it 134–167 words. */}
-          <p className="key-answer-light">
+        </div>
+
+        {/* Front-loaded answer block. The homepage is the entity page for this
+            business, and until 2026-09-19 its longest paragraph in the first
+            third was 33 words — nothing an AI assistant could lift and
+            attribute. Every fact here already appears further down the
+            homepage (Pricing, Process, Hero, About). Keep it 134–167 words.
+            Keep the `key-answer-light` class: scripts/seo_lock.py measures it. */}
+        <div className="v3-sv-answer">
+          <EngagementArt />
+          <p className="key-answer-light v3-sv-answer-text">
             Verelios Labs is a software company and{' '}
-            <a href="/locations/kanpur/ai-consulting" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }}>AI consultancy in Kanpur</a>: a Govind Nagar studio of website,
+            <a href="/locations/kanpur/ai-consulting">AI consultancy in Kanpur</a>: a Govind Nagar studio of website,
             app and custom software developers, working with businesses in Kanpur and founders across India
             who need to move now rather than next quarter. The work spans custom websites,
             cross-platform iOS and Android apps, e-commerce stores, ERP, billing and inventory,
@@ -135,79 +141,22 @@ export function Services() {
           </p>
         </div>
 
-        <div className="six-up">
+        <div className="v3-rules v3-sv-grid">
           {SERVICES.map((s, i) => (
-            <article
-              key={s.title}
-              className="card service-card"
-              style={{ display: 'flex', flexDirection: 'column' }}
-            >
-              <div
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: 13,
-                  fontWeight: 500,
-                  color: 'var(--color-ink-muted-48)',
-                  letterSpacing: '-0.01em',
-                }}
-              >
-                {String(i + 1).padStart(2, '0')}
-              </div>
-              <h3
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: 26,
-                  fontWeight: 600,
-                  letterSpacing: '-0.015em',
-                  margin: '10px 0 12px',
-                }}
-              >
-                {s.title}
-              </h3>
-              <p
-                style={{
-                  fontFamily: 'var(--font-text)',
-                  fontSize: 15.5,
-                  lineHeight: 1.55,
-                  color: 'var(--color-ink-muted-80)',
-                  letterSpacing: '-0.01em',
-                  margin: 0,
-                }}
-              >
-                {s.body}
-              </p>
-              <ul
-                style={{
-                  listStyle: 'none',
-                  padding: 0,
-                  margin: '20px 0 18px',
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: 6,
-                }}
-              >
+            <article key={s.title} className="v3-sv-item">
+              <div className="v3-sv-num">{String(i + 1).padStart(2, '0')}</div>
+              <h3 className="v3-h3 v3-sv-title">{s.title}</h3>
+              <p className="v3-sv-body">{s.body}</p>
+              <ul className="v3-sv-tags">
                 {s.bullets.map((b) => (
-                  <li
-                    key={b}
-                    style={{
-                      fontSize: 12,
-                      padding: '5px 10px',
-                      borderRadius: 'var(--radius-pill)',
-                      background: 'var(--color-canvas-parchment)',
-                      color: 'var(--color-ink-muted-80)',
-                      letterSpacing: '-0.005em',
-                    }}
-                  >
-                    {b}
-                  </li>
+                  <li key={b}>{b}</li>
                 ))}
               </ul>
-              <div style={{ marginTop: 'auto', paddingTop: 4 }}>
+              <div className="v3-sv-more">
                 <Link
                   href={s.href}
-                  className="link-arrow"
+                  className="v3-link v3-sv-link"
                   aria-label={`Learn more about ${s.title}`}
-                  style={{ fontSize: 14 }}
                 >
                   Learn more <span className="arrow">→</span>
                 </Link>
@@ -220,19 +169,19 @@ export function Services() {
             "Services" scrolls to this section, so the hub page itself had no
             route in from the homepage at all and sat a click deeper than the
             ten pages it introduces. */}
-        <div style={{ textAlign: 'center', marginTop: 48 }}>
-          <a href="/services" className="link-arrow">
-            Compare all ten services <span className="arrow">→</span>
-          </a>
-        </div>
+        <div className="v3-sv-foot">
+          <div>
+            <a href="/services" className="v3-link">
+              Compare all ten services <span className="arrow">→</span>
+            </a>
+          </div>
 
-        <div style={{ textAlign: 'center', marginTop: 16 }}>
-          <span style={{ color: 'var(--color-ink-muted-48)', fontSize: 14 }}>
-            Don&apos;t see what you need?
-          </span>{' '}
-          <a href="#contact" className="link-arrow">
-            Let&apos;s talk about your project <span className="arrow">→</span>
-          </a>
+          <div className="v3-sv-foot-alt">
+            <span>Don&apos;t see what you need?</span>{' '}
+            <a href="#contact" className="v3-link">
+              Let&apos;s talk about your project <span className="arrow">→</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

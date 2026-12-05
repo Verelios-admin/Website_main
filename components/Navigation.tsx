@@ -81,29 +81,22 @@ export function Navigation() {
             }}
           >
             Verelios{' '}
-            <span style={{ color: scrolled ? 'var(--color-ink-muted-48)' : 'rgba(255,255,255,0.6)', fontWeight: 400 }}>
-              Labs
-            </span>
+            <span className="v3-brand-labs">Labs</span>
           </span>
         </a>
 
         <nav
           className="topnav-links"
           style={{
-            display: 'flex', gap: 26, marginLeft: 40,
-            fontSize: 14, letterSpacing: '-0.01em',
+            display: 'flex', gap: 30, marginLeft: 44,
+            alignItems: 'center',
           }}
         >
           {isUS && usLinks.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              style={{
-                color: scrolled ? 'var(--color-ink-muted-80)' : 'rgba(255,255,255,0.75)',
-                textDecoration: 'none',
-                fontSize: 14,
-                transition: 'color 240ms ease',
-              }}
+              className="v3-navlink"
             >
               {l.label}
             </a>
@@ -112,16 +105,7 @@ export function Navigation() {
             <button
               key={l.id}
               onClick={() => go(l.id)}
-              style={{
-                color: scrolled ? 'var(--color-ink-muted-80)' : 'rgba(255,255,255,0.75)',
-                background: 'transparent',
-                border: 0,
-                padding: 0,
-                cursor: 'pointer',
-                fontFamily: 'inherit',
-                fontSize: 14,
-                transition: 'color 240ms ease',
-              }}
+              className="v3-navlink"
             >
               {l.label}
             </button>
@@ -131,12 +115,7 @@ export function Navigation() {
               reachable only from the footer. */}
           <a
             href="/about"
-            style={{
-              color: scrolled ? 'var(--color-ink-muted-80)' : 'rgba(255,255,255,0.75)',
-              textDecoration: 'none',
-              fontSize: 14,
-              transition: 'color 240ms ease',
-            }}
+            className="v3-navlink"
           >
             About
           </a>
@@ -151,10 +130,10 @@ export function Navigation() {
               onClick={() => trackCtaClick('Nav bar — Email us (US)')}
               className="btn-pill press topnav-cta"
               style={{
-                padding: '8px 16px',
-                fontSize: 14,
+                padding: '10px 18px',
+                fontSize: 15,
                 whiteSpace: 'nowrap',
-                gap: 6,
+                gap: 8,
                 textDecoration: 'none',
               }}
             >
@@ -176,10 +155,10 @@ export function Navigation() {
             onClick={() => { trackCtaClick('Nav bar — Get a free mockup'); go('contact'); }}
             className="btn-pill press topnav-cta"
             style={{
-              padding: '8px 16px',
-              fontSize: 14,
+              padding: '10px 18px',
+              fontSize: 15,
               whiteSpace: 'nowrap',
-              gap: 6,
+              gap: 8,
             }}
           >
             <span className="topnav-cta-full">Get a free mockup</span>
@@ -222,30 +201,13 @@ export function Navigation() {
       </header>
 
       {open && (
-        <div
-          style={{
-            position: 'fixed', inset: 0, zIndex: 49,
-            background: 'rgba(10,10,12,0.97)',
-            backdropFilter: 'saturate(180%) blur(20px)',
-            WebkitBackdropFilter: 'saturate(180%) blur(20px)',
-            display: 'flex', flexDirection: 'column',
-            alignItems: 'center', justifyContent: 'center', gap: 22,
-            paddingTop: 64,
-            color: '#fff',
-          }}
-        >
+        <div className="v3-mobile-menu">
           {isUS && usLinks.map((l) => (
             <a
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 28, fontWeight: 500,
-                letterSpacing: '-0.02em',
-                color: '#fff',
-                textDecoration: 'none',
-              }}
+              className="v3-mlink"
             >
               {l.label}
             </a>
@@ -254,15 +216,7 @@ export function Navigation() {
             <button
               key={l.id}
               onClick={() => go(l.id)}
-              style={{
-                background: 'transparent',
-                border: 0,
-                fontFamily: 'var(--font-display)',
-                fontSize: 28, fontWeight: 500,
-                letterSpacing: '-0.02em',
-                color: '#fff',
-                cursor: 'pointer',
-              }}
+              className="v3-mlink"
             >
               {l.label}
             </button>
@@ -270,13 +224,7 @@ export function Navigation() {
           <a
             href="/about"
             onClick={() => setOpen(false)}
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: 28, fontWeight: 500,
-              letterSpacing: '-0.02em',
-              color: '#fff',
-              textDecoration: 'none',
-            }}
+            className="v3-mlink"
           >
             About
           </a>

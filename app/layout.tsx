@@ -1,33 +1,37 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import { SOCIAL_PROFILES } from '@/lib/schema';
-import { Inter } from 'next/font/google';
+import { Schibsted_Grotesk, DM_Mono } from 'next/font/google';
 import Script from 'next/script';
 import { MetaPixel } from '@/components/MetaPixel';
 import { TopContactBar } from '@/components/TopContactBar';
 import { ContactClickTracker } from '@/components/ContactClickTracker';
 import { JsonLdDedupe } from '@/components/JsonLdDedupe';
 
-const inter = Inter({
+// Redesign v3 (Phase 19): Schibsted Grotesk for headings and body, DM Mono for
+// small labels and figures. Both self-hosted by next/font (no CDN request).
+// display:'optional' keeps the rule that fixed the old CLS problem: a font that
+// misses the ~100ms block window is never swapped in later, so the 76px hero
+// headline can't re-wrap after first paint. Schibsted is preloaded so it almost
+// always makes that window; the mono face is small and not preloaded.
+const schibsted = Schibsted_Grotesk({
   subsets: ['latin'],
-  // 'optional' means: try to load Inter, but if it doesn't arrive in ~100ms,
-  // stick with the fallback for the rest of the session. This avoids the
-  // late font-swap reflow that drives CLS on slow networks. Real users on
-  // fast connections still see Inter; Lighthouse mobile (slow 4G) sees the
-  // metric-adjusted system-ui fallback with no swap shift.
   display: 'optional',
-  // preload:false on purpose. Preloading Inter made it arrive inside the font
-  // block window on slow 4G, so it would swap in AFTER first paint and re-wrap
-  // the large hero headline — a ~71px post-paint shift that was ~96% of the
-  // page's CLS. With no preload + display:optional, slow connections keep the
-  // metric-adjusted fallback (no swap, no shift); Apple users see SF Pro (first
-  // in the stack) and fast/cached visitors still get Inter. No LCP cost — with
-  // 'optional' the text never blocks on the font regardless.
-  preload: false,
-  weight: ['400', '500', '600', '700'],
+  preload: true,
+  weight: 'variable',
   fallback: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
   adjustFontFallback: true,
-  variable: '--font-inter',
+  variable: '--font-schibsted',
+});
+
+const dmMono = DM_Mono({
+  subsets: ['latin'],
+  display: 'optional',
+  preload: false,
+  weight: ['400', '500'],
+  fallback: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+  adjustFontFallback: false,
+  variable: '--font-dm-mono',
 });
 
 const SITE_URL = 'https://www.verelios.com';
@@ -232,7 +236,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-IN" className={inter.variable}>
+    <html lang="en-IN" className={`${schibsted.variable} ${dmMono.variable}`}>
       {/* No manual <head> element. In the App Router a hand-written <head> in
           the layout made React re-inject its children (JSON-LD, scripts) during
           hydration, so the rendered page ended up with TWO of each JSON-LD block
@@ -240,7 +244,7 @@ export default function RootLayout({
           GSC "Review has multiple aggregate ratings" error. <meta>/<title>/etc.
           now come from the Metadata API; the scripts below render in <body>,
           which Next hydrates cleanly. */}
-      <body className={inter.className}>
+      <body className={schibsted.className}>
         {/* Google Tag Manager (noscript). Must be the first thing inside <body>.
             Only fires for visitors with JavaScript disabled; harmless otherwise. */}
         <noscript>

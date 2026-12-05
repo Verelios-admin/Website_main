@@ -1,6 +1,5 @@
 'use client';
 
-import { useGsap } from '@/hooks/useGsap';
 import { GBP_RATING, GBP_REVIEW_COUNT } from '@/lib/schema';
 
 // Real, verified 5★ Google reviews (from the Verelios Labs Google Business
@@ -58,172 +57,71 @@ const TESTIMONIALS = [
   },
 ];
 
-function Avatar({ name, color }: { name: string; color: string }) {
+function Avatar({ name, lead = false }: { name: string; lead?: boolean }) {
   const initials = name
     .split(' ')
     .map((w) => w[0])
     .slice(0, 2)
     .join('');
-  return (
-    <div
-      style={{
-        width: 44,
-        height: 44,
-        borderRadius: '50%',
-        background: color,
-        color: '#fff',
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        fontFamily: 'var(--font-display)',
-        fontWeight: 600,
-        fontSize: 16,
-        letterSpacing: '-0.01em',
-        flexShrink: 0,
-      }}
-    >
-      {initials}
-    </div>
-  );
+  return <div className={lead ? 'v3-rev-avatar is-lead' : 'v3-rev-avatar'}>{initials}</div>;
 }
 
 export function Testimonials() {
-  const ref = useGsap<HTMLElement>(({ gsap, scope }) => {
-    gsap.from(scope.querySelectorAll('.section-head > *, .section-head .testimonial-rating'), {
-      y: 20,
-      opacity: 0,
-      duration: 0.8,
-      ease: 'expo.out',
-      stagger: 0.1,
-      scrollTrigger: { trigger: scope, start: 'top 78%' },
-    });
-
-    gsap.from(scope.querySelectorAll('.testimonial-card'), {
-      y: 32,
-      opacity: 0,
-      duration: 0.7,
-      ease: 'expo.out',
-      stagger: 0.08,
-      scrollTrigger: { trigger: scope.querySelector('.testimonial-grid'), start: 'top 80%' },
-    });
-  });
+  const [lead, ...rest] = TESTIMONIALS;
 
   return (
-    <section
-      ref={ref}
-      id="testimonials"
-      className="tile"
-      style={{ background: 'var(--color-canvas-parchment)' }}
-    >
-      <div className="wrap">
-        <div
-          className="section-head"
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-end',
-            maxWidth: '100%',
-            gap: 32,
-            flexWrap: 'wrap',
-          }}
-        >
-          <div>
-            <div className="eyebrow">Client love</div>
-            <h2 className="display-section" style={{ marginTop: 16 }}>
-              Don&apos;t just take <br />
-              our word for it.
-            </h2>
-          </div>
-          <div className="testimonial-rating" style={{ textAlign: 'right' }}>
-            <div
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 44,
-                fontWeight: 600,
-                letterSpacing: '-0.025em',
-                lineHeight: 1.0,
-              }}
-            >
-              {GBP_RATING} / 5.0
+    <section id="testimonials" className="v3-section v3-chalk v3-rev">
+      <div className="v3-wrap">
+        <div className="v3-head">
+          <div className="v3-label">Client love</div>
+          <h2 className="v3-h2">
+            Don&apos;t just take <br />
+            our word for it.
+          </h2>
+          <div className="v3-rev-rating">
+            <div className="v3-rev-score">
+              {GBP_RATING}<span className="v3-rev-outof"> / 5.0</span>
             </div>
-            <div style={{ color: 'var(--color-ink-muted-48)', fontSize: 13, marginTop: 6 }}>
+            <div className="v3-rev-score-meta">
               {GBP_RATING} average rating from {GBP_REVIEW_COUNT} Google reviews
             </div>
           </div>
         </div>
 
-        <div
-          className="testimonial-grid"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: 20,
-          }}
-        >
-          {TESTIMONIALS.map((t, i) => (
-            <article
-              key={i}
-              className="card testimonial-card"
-              style={{ padding: 28, display: 'flex', flexDirection: 'column' }}
-            >
-              <div
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: 28,
-                  lineHeight: 1.0,
-                  color: 'var(--color-ink-muted-48)',
-                  marginBottom: 12,
-                }}
-              >
-                &ldquo;
+        <article className="v3-rev-lead">
+          <div className="v3-rev-lead-mark" aria-hidden="true">&ldquo;</div>
+          <div className="v3-rev-lead-main">
+            <p className="v3-rev-lead-quote">{lead.quote}</p>
+            <div className="v3-rev-person">
+              <Avatar name={lead.name} lead />
+              <div className="v3-rev-who">
+                <div className="v3-rev-name">{lead.name}</div>
+                <div className="v3-rev-role">{lead.role}</div>
               </div>
-              <p
-                style={{
-                  fontFamily: 'var(--font-text)',
-                  fontSize: 15.5,
-                  lineHeight: 1.55,
-                  color: 'var(--color-ink)',
-                  letterSpacing: '-0.01em',
-                  margin: 0,
-                  flex: 1,
-                }}
-              >
-                {t.quote}
-              </p>
-              <div
-                style={{
-                  marginTop: 20,
-                  paddingTop: 20,
-                  borderTop: '1px solid var(--color-hairline)',
-                  display: 'flex',
-                  gap: 14,
-                  alignItems: 'center',
-                }}
-              >
-                <Avatar name={t.name} color={t.color} />
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontFamily: 'var(--font-text)', fontWeight: 600, fontSize: 14 }}>{t.name}</div>
-                  <div style={{ color: 'var(--color-ink-muted-48)', fontSize: 12 }}>{t.role}</div>
-                </div>
-                <div
-                  style={{
-                    fontSize: 11,
-                    padding: '4px 10px',
-                    borderRadius: 'var(--radius-pill)',
-                    background: 'var(--color-canvas-parchment)',
-                    color: 'var(--color-ink-muted-80)',
-                    letterSpacing: '-0.005em',
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  {t.tag}
+              <div className="v3-chip v3-rev-tag"><span className="dot" aria-hidden="true" />{lead.tag}</div>
+            </div>
+          </div>
+        </article>
+
+        <div className="v3-rev-grid">
+          {rest.map((t) => (
+            <article key={t.name} className="v3-card v3-rev-card">
+              <div className="v3-rev-card-top">
+                <div className="v3-rev-mark" aria-hidden="true">&ldquo;</div>
+                <div className="v3-rev-cardtag">{t.tag}</div>
+              </div>
+              <p className="v3-rev-quote">{t.quote}</p>
+              <div className="v3-rev-person">
+                <Avatar name={t.name} />
+                <div className="v3-rev-who">
+                  <div className="v3-rev-name">{t.name}</div>
+                  <div className="v3-rev-role">{t.role}</div>
                 </div>
               </div>
             </article>
           ))}
         </div>
       </div>
-
     </section>
   );
 }

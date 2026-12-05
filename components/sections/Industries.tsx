@@ -1,7 +1,3 @@
-'use client';
-
-import { useGsap } from '@/hooks/useGsap';
-
 const INDUSTRIES = [
   {
     name: 'Fintech',
@@ -14,22 +10,22 @@ const INDUSTRIES = [
     examples: 'Rivali Park, Serene Homes',
   },
   {
-    name: 'E-commerce &amp; Retail',
+    name: 'E-commerce & Retail',
     blurb: 'Catalogues, checkout, inventory, returns.',
     examples: 'RMPD Jewellers',
   },
   {
-    name: 'News &amp; Media',
+    name: 'News & Media',
     blurb: 'Editorial workflows, personalised feeds, PWAs.',
-    examples: 'News &amp; Media Platform',
+    examples: 'News & Media Platform',
   },
   {
-    name: 'Manufacturing &amp; ERP',
+    name: 'Manufacturing & ERP',
     blurb: 'Internal tools, dashboards, ops automation.',
     examples: 'Envirofluent ERP',
   },
   {
-    name: 'Jobs &amp; AI',
+    name: 'Jobs & AI',
     blurb: 'Aggregators, smart filters, recommendation engines.',
     examples: 'PuneAIJobs',
   },
@@ -46,119 +42,40 @@ const INDUSTRIES = [
 ];
 
 export function Industries() {
-  const ref = useGsap<HTMLElement>(({ gsap, scope }) => {
-    gsap.from(scope.querySelectorAll('.section-head > *'), {
-      y: 20,
-      opacity: 0,
-      duration: 0.8,
-      ease: 'expo.out',
-      stagger: 0.08,
-      scrollTrigger: { trigger: scope, start: 'top 78%' },
-    });
-    gsap.from(scope.querySelectorAll('.industry-card'), {
-      y: 24,
-      opacity: 0,
-      duration: 0.6,
-      ease: 'expo.out',
-      stagger: 0.06,
-      scrollTrigger: { trigger: scope.querySelector('.industries-grid'), start: 'top 80%' },
-    });
-  });
-
   return (
-    <section
-      ref={ref}
-      id="industries"
-      className="tile"
-      style={{ background: 'var(--color-canvas-parchment)' }}
-    >
-      <div className="wrap">
-        <div
-          className="section-head"
-          style={{ textAlign: 'center', justifyItems: 'center', margin: '0 auto 48px' }}
-        >
-          <div className="eyebrow" style={{ textAlign: 'center' }}>Industries we serve</div>
-          <h2 className="display-section" style={{ textAlign: 'center' }}>
+    <section id="industries" className="v3-section v3-chalk v3-in">
+      <div className="v3-wrap">
+        <div className="v3-head">
+          <div className="v3-label">Industries we serve</div>
+          <h2 className="v3-h2">
             Eight industries. <br />
-            <span style={{ color: 'var(--color-ink-muted-48)' }}>One studio that gets it.</span>
+            <span className="v3-a-quiet">One studio that gets it.</span>
           </h2>
-          <p className="lead" style={{ marginTop: 6, maxWidth: 640, textAlign: 'center' }}>
+          <p className="v3-lead">
             We&apos;ve built and shipped across these sectors. Each one taught us something we now bring to the next client&apos;s project.
           </p>
         </div>
 
-        <div
-          className="industries-grid"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(4, 1fr)',
-            gap: 16,
-          }}
-        >
+        <div className="v3-in-list">
           {INDUSTRIES.map((i) => (
-            <article
-              key={i.name}
-              className="industry-card"
-              style={{
-                background: 'var(--color-canvas)',
-                border: '1px solid var(--color-hairline)',
-                borderRadius: 'var(--radius-lg)',
-                padding: 24,
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 8,
-              }}
-            >
-              <h3
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: 19,
-                  fontWeight: 600,
-                  letterSpacing: '-0.015em',
-                  margin: 0,
-                }}
-                dangerouslySetInnerHTML={{ __html: i.name }}
-              />
-              <p
-                style={{
-                  fontFamily: 'var(--font-text)',
-                  fontSize: 14.5,
-                  lineHeight: 1.5,
-                  color: 'var(--color-ink-muted-80)',
-                  margin: 0,
-                }}
-              >
-                {i.blurb}
-              </p>
-              <div
-                style={{
-                  marginTop: 'auto',
-                  paddingTop: 12,
-                  fontSize: 12,
-                  color: 'var(--color-ink-muted-48)',
-                  letterSpacing: '-0.005em',
-                }}
-                dangerouslySetInnerHTML={{ __html: `Recent · ${i.examples}` }}
-              />
+            <article key={i.name} className="v3-in-item">
+              <div className="v3-in-top">
+                <h3 className="v3-in-name">{i.name}</h3>
+                {/* One text node on purpose, so "Recent · …" reads as one line. */}
+                <div className="v3-in-recent">{`Recent · ${i.examples}`}</div>
+              </div>
+              <p className="v3-in-blurb">{i.blurb}</p>
             </article>
           ))}
         </div>
 
-        <div
-          style={{
-            marginTop: 36,
-            textAlign: 'center',
-            color: 'var(--color-ink-muted-80)',
-            fontSize: 15,
-          }}
-        >
+        <div className="v3-in-foot">
           Don&apos;t see your industry?{' '}
-          <a href="#contact" className="link-arrow">
+          <a href="#contact" className="v3-link">
             We adapt fast — let&apos;s talk <span className="arrow">→</span>
           </a>
         </div>
       </div>
-
     </section>
   );
 }

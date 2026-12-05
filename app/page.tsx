@@ -447,7 +447,7 @@ const faqJsonLd = {
 
 export default function Home() {
   return (
-    <main id="main-content">
+    <main id="main-content" className="v3">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
