@@ -2252,7 +2252,12 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
 .v3-contact input::placeholder, .v3-contact textarea::placeholder { color: #9a9288; }
 .v3-contact input[type='checkbox'] { accent-color: var(--v-ember-deep); }
 
-@media (max-width: 640px) { .v3-hero .v3-label { max-width: 34ch; } }
+/* Hero eyebrow: the rating never splits; on phones it takes its own line. */
+.v3-eb-rating { white-space: nowrap; }
+@media (max-width: 640px) {
+  .v3-eb-sep { display: none; }
+  .v3-eb-rating { display: block; margin-top: 2px; }
+}
 
 /* ===== merged from app/v3-a.css (Phase 19) ===== */
 /* Redesign v3 — homepage sections, group a (see project_specs.md Phase 19). Scoped under .v3 */

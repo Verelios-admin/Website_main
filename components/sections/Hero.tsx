@@ -2,6 +2,7 @@
 
 import { trackMetaLead } from '@/components/MetaPixel';
 import { trackCtaClick } from '@/lib/gtag';
+import { GBP_RATING } from '@/lib/schema';
 import { CountUp } from './CountUp';
 import { LaunchGlobe } from './LaunchGlobe';
 
@@ -80,7 +81,10 @@ export function Hero() {
       className="v3-hero v3-dots"
     >
       <div className="v3-wrap v3-hero-copy">
-        <div className="v3-label v3-live">3 slots open this month · Currently accepting</div>
+        {/* Owner-approved 2026-12-05: positioning + proof, replacing
+            "3 slots open this month · Currently accepting". The rating comes from
+            the same constant as every other page, so it can never drift. */}
+        <div className="v3-label v3-eyebrow">Software company &amp; AI consultancy<span className="v3-eb-sep"> · </span><span className="v3-eb-rating">Rated {GBP_RATING} on Google</span></div>
 
         {/* Owner-approved H1 (2026-12-05, Phase 19.8), replacing "Idea to launch in
             three weeks.". The {' '} before <br /> is deliberate: a line break carries
