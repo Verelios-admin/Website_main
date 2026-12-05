@@ -3,6 +3,7 @@
 import { GBP_RATING } from '@/lib/schema';
 import { CountUp } from './CountUp';
 import { LaunchGlobe } from './LaunchGlobe';
+import { HeroDotField } from './HeroDotField';
 
 /* Line drawings for the four hero stats (ember strokes, decorative). */
 function IconLaunched() {
@@ -65,6 +66,7 @@ export function Hero() {
       aria-label="Website, app and custom software developers in Govind Nagar, Kanpur — Verelios Labs"
       className="v3-hero v3-dots"
     >
+      <HeroDotField />
       <div className="v3-wrap v3-hero-copy">
         {/* Owner-approved 2026-12-05: positioning + proof, replacing
             "3 slots open this month · Currently accepting". The rating comes from

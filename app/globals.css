@@ -3692,3 +3692,36 @@ html { --tcb-h: 0px !important; }
   .v3-globe-bleed .v3-globe-rail { left: 50%; transform: translateX(-50%); bottom: 18px; }
 }
 
+/* Services overview: short India-wide line + "Read the full overview" fold (owner, 2026-12-05). */
+.v3-sv-answer-main { min-width: 0; }
+.v3-sv-answer-short {
+  margin: 0; font-family: var(--font-display);
+  font-size: clamp(19px, 1.6vw, 23px); line-height: 1.4; letter-spacing: -0.015em;
+  color: var(--v-ink); max-width: 46ch;
+}
+.v3-more { margin-top: 18px; }
+.v3-more-toggle {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: transparent; border: 0; padding: 6px 0; cursor: pointer;
+  font: inherit; font-size: 15px; font-weight: 500; color: var(--v-ember-deep);
+}
+.v3-more-toggle:hover { color: var(--v-ember-press); }
+.v3-more-toggle:focus-visible { outline: 2px solid var(--v-ember-deep); outline-offset: 3px; border-radius: 4px; }
+.v3-more-toggle .v3-plus { width: 12px; height: 12px; }
+.v3-more-toggle .v3-plus::before { width: 12px; }
+.v3-more-toggle .v3-plus::after { height: 12px; }
+.v3-more-toggle[aria-expanded='true'] .v3-plus { transform: rotate(45deg); }
+.v3-more-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 460ms var(--v-ease); }
+.v3-more-panel.open { grid-template-rows: 1fr; }
+.v3-more-panel > div { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0s linear 460ms; }
+.v3-more-panel.open > div { visibility: visible; transition-delay: 0s; }
+.v3-more-body { padding-top: 14px; }
+@media (prefers-reduced-motion: reduce) { .v3-more-panel, .v3-more-panel > div { transition: none; } }
+
+/* Interactive hero dots (owner, 2026-12-05). The canvas sits under the content;
+   once it is running the static CSS dots are switched off so they never double. */
+.v3-hero { position: relative; }
+.v3-dotfield { position: absolute; inset: 0; z-index: 0; pointer-events: none; display: block; }
+.v3-hero > .v3-wrap, .v3-hero > .v3-globe-panel { position: relative; z-index: 1; }
+.v3-dots.v3-dotfield-on { background-image: none; }
+

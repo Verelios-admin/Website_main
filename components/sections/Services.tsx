@@ -1,3 +1,4 @@
+import { ReadMore } from './ReadMore';
 import Link from 'next/link';
 
 // Mirrors the ten real service pages under /services, in roughly the order a
@@ -123,22 +124,33 @@ export function Services() {
             attribute. Every fact here already appears further down the
             homepage (Pricing, Process, Hero, About). Keep it 134–167 words.
             Keep the `key-answer-light` class: scripts/seo_lock.py measures it. */}
+        {/* Owner, 2026-12-05: a short India-wide line on screen; the full answer
+            sits right below it behind "Read the full overview" — still in the HTML
+            at the same spot, so Google and AI crawlers read it as before. */}
         <div className="v3-sv-answer">
           <EngagementArt />
-          <p className="key-answer-light v3-sv-answer-text">
-            Verelios Labs is a software company and{' '}
-            <a href="/locations/kanpur/ai-consulting">AI consultancy in Kanpur</a>: a Govind Nagar studio of website,
-            app and custom software developers, working with businesses in Kanpur and founders across India
-            who need to move now rather than next quarter. The work spans custom websites,
-            cross-platform iOS and Android apps, e-commerce stores, ERP, billing and inventory,
-            CRM software, AI consulting and automation, UI/UX design and managed hosting. Every engagement
-            opens the same way: a free mockup within 48 hours, before any payment or
-            commitment. Payment is then milestone-based — 30% to start, 30% at mid-delivery,
-            40% at launch — so it lands as the work does. Websites typically start at ₹49,999
-            and go live in 7–14 days; mobile apps start at ₹99,999 and ship to both stores in
-            3–5 weeks. ERP and custom software typically take 4–8 weeks, and the client owns
-            the code.
-          </p>
+          <div className="v3-sv-answer-main">
+            <p className="v3-sv-answer-short">
+              Websites, apps, ERP, CRM and AI automation for businesses across India — with a free
+              mockup in 48 hours, milestone payments and code you own.
+            </p>
+            <ReadMore id="overview-more" openLabel="Read the full overview" closeLabel="Show less">
+              <p className="key-answer-light v3-sv-answer-text">
+                Verelios Labs is a software company and{' '}
+                <a href="/locations/kanpur/ai-consulting">AI consultancy in Kanpur</a>: a Govind Nagar studio of website,
+                app and custom software developers, working with businesses in Kanpur and founders across India
+                who need to move now rather than next quarter. The work spans custom websites,
+                cross-platform iOS and Android apps, e-commerce stores, ERP, billing and inventory,
+                CRM software, AI consulting and automation, UI/UX design and managed hosting. Every engagement
+                opens the same way: a free mockup within 48 hours, before any payment or
+                commitment. Payment is then milestone-based — 30% to start, 30% at mid-delivery,
+                40% at launch — so it lands as the work does. Websites typically start at ₹49,999
+                and go live in 7–14 days; mobile apps start at ₹99,999 and ship to both stores in
+                3–5 weeks. ERP and custom software typically take 4–8 weeks, and the client owns
+                the code.
+              </p>
+            </ReadMore>
+          </div>
         </div>
 
         <div className="v3-rules v3-sv-grid">
