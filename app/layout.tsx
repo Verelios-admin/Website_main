@@ -4,7 +4,6 @@ import { SOCIAL_PROFILES } from '@/lib/schema';
 import { Schibsted_Grotesk, DM_Mono } from 'next/font/google';
 import Script from 'next/script';
 import { MetaPixel } from '@/components/MetaPixel';
-import { TopContactBar } from '@/components/TopContactBar';
 import { ContactClickTracker } from '@/components/ContactClickTracker';
 import { JsonLdDedupe } from '@/components/JsonLdDedupe';
 
@@ -328,7 +327,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <a href="#main-content" className="skip-to-content">Skip to main content</a>
         <MetaPixel />
         <ContactClickTracker />
-        <TopContactBar />
         {children}
       </body>
     </html>

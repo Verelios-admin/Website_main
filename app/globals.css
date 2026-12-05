@@ -12,7 +12,9 @@
   /* Height of the fixed TopContactBar. Defined here so it has a concrete value
      at first paint (before TopContactBar's effect runs), matching the bar's
      fixed 36px height — this prevents the hero from shifting after hydration. */
-  --tcb-h: 36px;
+  /* Phase 19 (2026-12-05): the top contact bar was removed at the owner's request,
+     so it takes no height. Kept as a variable so every offset that used it still works. */
+  --tcb-h: 0px;
 
   /* Brand & accent */
   --color-primary:           #cf4014; /* v3 ember (white text 4.8:1) */
@@ -2250,7 +2252,7 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
 .v3-contact input::placeholder, .v3-contact textarea::placeholder { color: #9a9288; }
 .v3-contact input[type='checkbox'] { accent-color: var(--v-ember-deep); }
 
-.v3-hero .v3-label { max-width: 34ch; }
+@media (max-width: 640px) { .v3-hero .v3-label { max-width: 34ch; } }
 
 /* ===== merged from app/v3-a.css (Phase 19) ===== */
 /* Redesign v3 — homepage sections, group a (see project_specs.md Phase 19). Scoped under .v3 */
@@ -3561,4 +3563,10 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
   .v3 .v3c-steps .v3-acc-a > div,
   .v3 .v3c-faq-list .v3-acc-a > div { transition: none !important; }
   .v3 .v3c-step-bar { display: none; }
+}
+
+/* Floating WhatsApp: the bottom banner it used to sit above is gone (2026-12-05). */
+.wa-float { right: 24px !important; bottom: 24px !important; }
+@media (max-width: 640px) {
+  .wa-float { right: 16px !important; bottom: 16px !important; }
 }

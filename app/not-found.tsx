@@ -110,6 +110,22 @@ export default function NotFound() {
               </Link>
             ))}
           </div>
+          {/* The removed top contact bar was this page's only phone/email link
+              (it has no footer), so they live here now (2026-12-05). */}
+          <p
+            style={{
+              fontFamily: 'var(--font-text)',
+              fontSize: 15,
+              lineHeight: 1.6,
+              color: 'rgba(255,255,255,0.66)',
+              margin: '28px 0 0',
+            }}
+          >
+            Or call{' '}
+            <a href="tel:+918299522798" style={{ color: '#fff' }}>+91 82995 22798</a>
+            {' '}or email{' '}
+            <a href="mailto:contact@verelios.com" style={{ color: '#fff' }}>contact@verelios.com</a>.
+          </p>
         </div>
       </main>
     </>

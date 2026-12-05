@@ -23,7 +23,6 @@ const Footer        = dynamic(() => import('@/components/sections/Footer'));
 // Client-only UI — loaded after paint, no SSR needed.
 const Toaster        = dynamic(() => import('@/components/ui/toaster'), { ssr: false });
 const WhatsAppButton = dynamic(() => import('@/components/WhatsAppButton'), { ssr: false });
-const StickyCTA      = dynamic(() => import('@/components/StickyCTA'), { ssr: false });
 // Removed: ScrollProgress, CursorGlow — both read as "generic AI portfolio
 // template" tricks. Real-business sites don't have them.
 
@@ -471,7 +470,6 @@ export default function Home() {
       <Contact />
       <Footer />
       <WhatsAppButton />
-      <StickyCTA />
       <Toaster />
     </main>
   );
