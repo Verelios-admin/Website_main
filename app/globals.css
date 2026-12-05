@@ -3593,3 +3593,32 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
   text-align: center;
   text-wrap: pretty;
 }
+
+/* Pricing folded behind "See pricing" (owner, 2026-12-05). Content stays in the
+   DOM; closed = 0fr rows + visibility hidden (not tabbable), open = 1fr. */
+.v3 .v3-pr-folded { padding: clamp(40px, 4.5vw, 64px) 0; border-top: 1px solid var(--v-hair); border-bottom: 1px solid var(--v-hair); }
+.v3-pr-bar { display: flex; align-items: center; justify-content: space-between; gap: 20px 40px; flex-wrap: wrap; }
+.v3-pr-bar-text { display: flex; flex-direction: column; gap: 10px; }
+.v3-pr-summary { margin: 0; font-size: 17px; line-height: 1.5; color: var(--v-body); max-width: 60ch; }
+.v3-pr-toggle {
+  display: inline-flex; align-items: center; gap: 14px;
+  padding: 13px 20px; border-radius: 8px;
+  background: #fff; border: 1px solid var(--v-hair-strong);
+  font: inherit; font-size: 15.5px; font-weight: 500; color: var(--v-ink);
+  cursor: pointer; transition: background 160ms ease, border-color 160ms ease;
+}
+.v3-pr-toggle:hover { background: var(--v-paper); border-color: var(--v-ink); }
+.v3-pr-toggle:focus-visible { outline: 2px solid var(--v-ember-deep); outline-offset: 3px; }
+.v3-pr-toggle .v3-plus { width: 14px; height: 14px; }
+.v3-pr-toggle .v3-plus::before { width: 14px; }
+.v3-pr-toggle .v3-plus::after { height: 14px; }
+.v3-pr-toggle[aria-expanded='true'] .v3-plus { transform: rotate(45deg); color: var(--v-ember); }
+.v3-pr-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 520ms var(--v-ease); }
+.v3-pr-panel.open { grid-template-rows: 1fr; }
+.v3-pr-panel > div { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0s linear 520ms; }
+.v3-pr-panel.open > div { visibility: visible; transition-delay: 0s; }
+.v3-pr-panel-body { padding-top: clamp(40px, 5vw, 64px); }
+.v3-pr-panel-head { margin-bottom: clamp(32px, 4vw, 52px); }
+@media (max-width: 640px) { .v3-pr-toggle { width: 100%; justify-content: space-between; } }
+@media (prefers-reduced-motion: reduce) { .v3-pr-panel, .v3-pr-panel > div { transition: none; } }
+

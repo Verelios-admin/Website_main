@@ -48,6 +48,8 @@ export function Navigation() {
 
   const go = (hash: string) => {
     setOpen(false);
+    // Pricing is folded on the homepage; a click on "Pricing" means "show it".
+    if (hash === 'pricing') window.dispatchEvent(new Event('v3:open-pricing'));
     if (pathname === '/') {
       const el = document.getElementById(hash);
       el?.scrollIntoView({ behavior: 'smooth' });

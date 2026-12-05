@@ -1,3 +1,5 @@
+import { PricingFold } from './PricingFold';
+
 const PLANS = [
   {
     name: 'Business website',
@@ -61,17 +63,25 @@ const ARROW = (
 
 export function Pricing() {
   return (
-    <section id="pricing" className="v3-section v3-chalk v3-pr">
+    <section id="pricing" className="v3-chalk v3-pr v3-pr-folded">
       <div className="v3-wrap">
-        <div className="v3-head">
-          <div className="v3-label">Pricing</div>
+        {/* Folded behind "See pricing" (owner, 2026-12-05). Everything below stays
+            in the HTML; only the cards are collapsed until someone asks. */}
+        <PricingFold
+          summary={
+            <>
+              <div className="v3-label">Pricing</div>
+              <p className="v3-pr-summary">
+                No hidden charges. 30% to start, 30% at mid-delivery, 40% at launch.
+              </p>
+            </>
+          }
+        >
+        <div className="v3-pr-panel-head">
           <h2 className="v3-h2">
             Transparent pricing. <br />
             <span className="v3-a-quiet">Pay as you see progress.</span>
           </h2>
-          <p className="v3-lead">
-            No hidden charges. 30% to start, 30% at mid-delivery, 40% at launch.
-          </p>
         </div>
 
         <div className="v3-pr-grid">
@@ -129,6 +139,7 @@ export function Pricing() {
             </div>
           </div>
         </div>
+        </PricingFold>
       </div>
     </section>
   );
