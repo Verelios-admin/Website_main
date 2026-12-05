@@ -3668,3 +3668,6 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
    script in a tab that was open before it was removed. */
 html { --tcb-h: 0px !important; }
 .topnav { top: 0 !important; }
+
+/* Hero without buttons (2026-12-05): the ticks sit a little further below the sub-line. */
+.v3-hero .v3-hero-meta { margin-top: 26px; }
