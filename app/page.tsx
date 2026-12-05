@@ -13,6 +13,7 @@ const Industries    = dynamic(() => import('@/components/sections/Industries'));
 const Portfolio     = dynamic(() => import('@/components/sections/Portfolio'));
 const Process       = dynamic(() => import('@/components/sections/Process'));
 const About         = dynamic(() => import('@/components/sections/About'));
+const WaysToWork    = dynamic(() => import('@/components/sections/WaysToWork'));
 const Studio        = dynamic(() => import('@/components/sections/Studio'));
 const Pricing       = dynamic(() => import('@/components/sections/Pricing'));
 const Testimonials  = dynamic(() => import('@/components/sections/Testimonials'));
@@ -463,6 +464,7 @@ export default function Home() {
       <Portfolio />
       <Process />
       <About />
+      <WaysToWork />
       <Studio />
       <Pricing />
       <Testimonials />

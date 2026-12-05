@@ -3622,3 +3622,49 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
 @media (max-width: 640px) { .v3-pr-toggle { width: 100%; justify-content: space-between; } }
 @media (prefers-reduced-motion: reduce) { .v3-pr-panel, .v3-pr-panel > div { transition: none; } }
 
+/* "Four ways to work with us" — engagement cards (owner, 2026-12-05). */
+.v3-ways-title { margin-bottom: clamp(40px, 5vw, 64px); }
+.v3-ways-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px);
+}
+.v3 .v3-ways-card {
+  position: relative; height: 100%;
+  display: flex; flex-direction: column;
+  padding: clamp(22px, 2vw, 28px);
+  background: #fff; border: 1px solid var(--v-hair); border-radius: 8px;
+  color: var(--v-body); text-decoration: none;
+  transition: border-color 200ms ease, transform 260ms var(--v-ease), box-shadow 260ms var(--v-ease);
+}
+.v3 .v3-ways-card:hover {
+  border-color: var(--v-hair-strong);
+  transform: translateY(-3px);
+  box-shadow: 0 22px 40px -32px rgba(29, 28, 26, 0.45);
+  text-decoration: none;
+}
+.v3 .v3-ways-card:focus-visible { outline: 2px solid var(--v-ember-deep); outline-offset: 3px; }
+.v3-ways-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--v-ember); margin-bottom: 22px; }
+.v3-ways-name {
+  font-family: var(--font-display); font-size: clamp(20px, 1.55vw, 23px); font-weight: 450;
+  letter-spacing: -0.02em; line-height: 1.15; color: var(--v-ink); margin: 0 0 14px;
+}
+.v3-ways-body { margin: 0 0 26px; font-size: 16px; line-height: 1.55; color: var(--v-body); }
+.v3-ways-detail {
+  margin-top: auto; padding-top: 18px; border-top: 1px solid var(--v-hair);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--v-meta); white-space: nowrap;
+}
+.v3-ways-arrow { color: var(--v-ember); transition: transform 220ms var(--v-ease); flex: none; }
+.v3 .v3-ways-card:hover .v3-ways-arrow { transform: translateX(4px); }
+.v3 .v3-ways-card:hover .v3-ways-name { color: var(--v-ember-deep); }
+@media (max-width: 1080px) { .v3-ways-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .v3-ways-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .v3 .v3-ways-card, .v3-ways-arrow { transition: none; } .v3 .v3-ways-card:hover { transform: none; } }
+
+
+/* The top contact bar is gone, so the nav is pinned flush to the top. The
+   !important also beats a stale inline --tcb-h left on <html> by the old bar's
+   script in a tab that was open before it was removed. */
+html { --tcb-h: 0px !important; }
+.topnav { top: 0 !important; }
