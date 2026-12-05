@@ -3671,3 +3671,24 @@ html { --tcb-h: 0px !important; }
 
 /* Hero without buttons (2026-12-05): the ticks sit a little further below the sub-line. */
 .v3-hero .v3-hero-meta { margin-top: 26px; }
+
+/* Globe panel, like the reference (owner, 2026-12-05): a wide, solid rectangle —
+   no outline, no fading — about 92% of the screen wide. Height is unchanged, so
+   the globe (sized by the panel's height on desktop) keeps its size. */
+.v3-globe-bleed {
+  border: 0;
+  border-radius: 4px;
+  width: auto;
+  max-width: 1360px;
+  margin-left: max(var(--v-pad), calc((100% - 1360px) / 2));
+  margin-right: max(var(--v-pad), calc((100% - 1360px) / 2));
+}
+.v3-globe-rail-label { white-space: nowrap; }
+.v3-globe-bleed .v3-globe-rail-track { width: clamp(90px, 14vw, 200px); }
+@media (max-width: 640px) {
+  /* Phones: same width as before (the globe's size follows width here) and a
+     little taller so the Day rail sits under the globe. */
+  .v3-globe-bleed { margin-left: var(--v-pad); margin-right: var(--v-pad); height: 460px; }
+  .v3-globe-bleed .v3-globe-rail { left: 50%; transform: translateX(-50%); bottom: 18px; }
+}
+

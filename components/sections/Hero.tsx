@@ -99,10 +99,10 @@ export function Hero() {
         </p>
       </div>
 
-      <div className="v3-wrap">
-        <div className="v3-panel v3-globe-panel">
-          <LaunchGlobe />
-        </div>
+      {/* Full-width, borderless band that fades into the dotted page (owner,
+          2026-12-05). Height is unchanged, so the globe keeps its size. */}
+      <div className="v3-panel v3-globe-panel v3-globe-bleed">
+        <LaunchGlobe />
       </div>
 
       <div className="v3-wrap">
