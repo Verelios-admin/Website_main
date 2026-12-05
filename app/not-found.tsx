@@ -51,7 +51,7 @@ export default function NotFound() {
               fontSize: 14,
               letterSpacing: '0.16em',
               textTransform: 'uppercase',
-              color: '#2997ff',
+              color: 'var(--v-ember-deep)',
               margin: '0 0 16px',
             }}
           >
@@ -64,7 +64,7 @@ export default function NotFound() {
               lineHeight: 1.1,
               letterSpacing: '-0.02em',
               margin: '0 0 16px',
-              color: '#fff',
+              color: 'var(--v-ink)',
             }}
           >
             This page could not be found.
@@ -74,7 +74,7 @@ export default function NotFound() {
               fontFamily: 'var(--font-text)',
               fontSize: 17,
               lineHeight: 1.6,
-              color: 'rgba(255,255,255,0.66)',
+              color: 'var(--v-body)',
               margin: '0 0 32px',
             }}
           >
@@ -100,9 +100,9 @@ export default function NotFound() {
                   fontWeight: 500,
                   padding: '10px 18px',
                   borderRadius: 'var(--radius-pill)',
-                  background: 'rgba(255,255,255,0.05)',
-                  border: '1px solid rgba(255,255,255,0.12)',
-                  color: '#fff',
+                  background: 'var(--v-chalk)',
+                  border: '1px solid var(--v-hair)',
+                  color: 'var(--v-ink)',
                   textDecoration: 'none',
                 }}
               >
@@ -117,14 +117,14 @@ export default function NotFound() {
               fontFamily: 'var(--font-text)',
               fontSize: 15,
               lineHeight: 1.6,
-              color: 'rgba(255,255,255,0.66)',
+              color: 'var(--v-body)',
               margin: '28px 0 0',
             }}
           >
             Or call{' '}
-            <a href="tel:+918299522798" style={{ color: '#fff' }}>+91 82995 22798</a>
+            <a href="tel:+918299522798" style={{ color: 'var(--v-ink)' }}>+91 82995 22798</a>
             {' '}or email{' '}
-            <a href="mailto:contact@verelios.com" style={{ color: '#fff' }}>contact@verelios.com</a>.
+            <a href="mailto:contact@verelios.com" style={{ color: 'var(--v-ink)' }}>contact@verelios.com</a>.
           </p>
         </div>
       </main>

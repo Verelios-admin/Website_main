@@ -9,6 +9,7 @@ const SLUG = 'ai-chatbot-for-business-india';
 const URL_PATH = `/blog/${SLUG}`;
 const SITE = 'https://www.verelios.com';
 const PUBLISHED = '2026-06-26';
+const UPDATED = '2026-12-05';
 
 export const metadata: Metadata = {
   title: 'AI Chatbots for Business in India (2026)',
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
     siteName: 'Verelios Labs',
     images: [{ url: '/logo.webp', width: 1200, height: 630, alt: 'Verelios Labs — AI Chatbots for Business in India' }],
     publishedTime: `${PUBLISHED}T00:00:00+05:30`,
-    modifiedTime: `${PUBLISHED}T00:00:00+05:30`,
+    modifiedTime: `${UPDATED}T00:00:00+05:30`,
   },
 };
 
@@ -37,7 +38,7 @@ const articleJsonLd = {
   description:
     'A straight guide to AI chatbots for Indian businesses — what a good one does, what it costs, where it goes wrong, and how to know if you need one.',
   datePublished: `${PUBLISHED}T00:00:00+05:30`,
-  dateModified: `${PUBLISHED}T00:00:00+05:30`,
+  dateModified: `${UPDATED}T00:00:00+05:30`,
   inLanguage: 'en-IN',
   isAccessibleForFree: true,
   articleSection: 'AI Automation',
@@ -84,9 +85,16 @@ export default function Post() {
         <section className="tile" style={{ paddingTop: 24, paddingBottom: 64 }}>
           <div className="wrap" style={{ maxWidth: 760, margin: '0 auto' }}>
             <Prose>
-              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'rgba(255,255,255,0.55)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-06-26">26 June 2026</time></p>
+              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'var(--v-meta)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-06-26">26 June 2026</time> · Updated <time dateTime="2026-12-05">5 December 2026</time></p>
+              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'var(--v-meta)', margin: '0 0 24px' }}>What changed: corrected WhatsApp Business API pricing (per message since July 2025, with replies charged beyond a free tier since October 2026), added Meta&apos;s rule on AI providers, and put a short answer at the top.</p>
+
+              <div className="key-answer">
+                <p>
+                  Every business owner has been pitched an AI chatbot in the last year. Some need one; many don&apos;t. The difference comes down to whether you&apos;re answering the same questions over and over, and losing customers when you&apos;re slow to reply. Here&apos;s an honest look at what a modern chatbot does, what it costs, and how to decide. In short: a good chatbot answers from your own prices, policies and FAQs, on your website or WhatsApp, in English or Hindi, logs each lead and hands harder questions to a person. A focused build in India typically costs ₹49,999 to ₹1,50,000 and takes 2–6 weeks, plus monthly AI model and WhatsApp message costs. At Verelios Labs the first consultation is free, a one-page AI plan follows in 2–3 days, and a free 48-hour proof-of-concept runs before you commit. If you get only a few enquiries a week, a faster human reply is the cheaper fix.
+                </p>
+              </div>
               <p>
-                Every business owner has been pitched an AI chatbot in the last year. Some need one; many don&apos;t. The difference comes down to whether you&apos;re answering the same questions over and over, and losing customers when you&apos;re slow to reply. Here&apos;s an honest look at what a modern chatbot does, what it costs, and how to decide. A chatbot is just one slice of the bigger picture &mdash; for everything else worth automating, see our broader <a href="/blog/ai-automation-for-indian-businesses-2026">guide to AI automation for Indian businesses</a>.
+                A chatbot is just one slice of the bigger picture &mdash; for everything else worth automating, see our broader <a href="/blog/ai-automation-for-indian-businesses-2026">guide to AI automation for Indian businesses</a>.
               </p>
 
               <h2>What a good AI chatbot actually does in 2026</h2>
@@ -107,13 +115,19 @@ export default function Post() {
               <p>
                 In India, WhatsApp is often the better channel — it&apos;s where customers already are, and a WhatsApp chatbot can qualify and reply to leads the moment they message. A website widget makes sense when most enquiries start on your site and you want instant answers before a visitor bounces. Many businesses run both, sharing the same underlying knowledge so answers stay consistent.
               </p>
+              <p>
+                One rule to know before choosing WhatsApp. Meta&apos;s current terms for the WhatsApp Business Platform (last modified 23 September 2026) prohibit providers and developers of AI technology from using the platform where AI is the primary, rather than incidental or ancillary, functionality. That targets general-purpose AI assistants offered over WhatsApp. A bot that answers questions about your own products, orders and bookings uses AI in support of your business, not as the product itself — but Meta decides where the line falls, so keep the bot scoped to your business.
+              </p>
 
               <h2>What it costs to build and run</h2>
               <p>
                 A focused chatbot trained on your content typically costs <strong>₹49,999 to ₹1,50,000</strong> to build, depending on how much material it needs to learn, how many channels it lives on, and how deeply it integrates with your CRM or systems. A simple FAQ bot sits at the lower end; one that books appointments, checks order status, or talks to your database sits higher.
               </p>
               <p>
-                Then there&apos;s the running cost. A hosted chatbot pays per conversation for the model it uses — usually a few hundred to a few thousand rupees a month for a small business, more as volume grows. WhatsApp&apos;s Business API also has its own per-conversation pricing. A good build estimates this for your expected volume <em>before</em> you commit, so the monthly bill never surprises you.
+                Then there&apos;s the running cost. A hosted chatbot pays for the AI model it uses by volume, so in practice per conversation — usually a few hundred to a few thousand rupees a month for a small business, more as volume grows. WhatsApp&apos;s Business API is billed separately by Meta, per delivered message: Meta moved from per-conversation to per-message pricing on 1 July 2025. A good build estimates this for your expected volume <em>before</em> you commit, so the monthly bill never surprises you.
+              </p>
+              <p>
+                <strong>What changed on WhatsApp in October 2026.</strong> Since 1 October 2026, the free-form replies a bot sends inside the 24-hour window after a customer writes are free only for the first 1,000 a month on each business number; after that they are charged. Utility templates sent inside that window, such as order updates, are charged again too. Anything the bot sends first, outside the window, has to be an approved template and is charged by category. And if Meta bills your business directly with India as the billing country, your WhatsApp accounts must move to rupee billing by 31 December 2026 — Meta says it will stop delivering messages from eligible accounts that have not switched from 1 January 2027.
               </p>
 
               <h2>Where chatbots go wrong</h2>

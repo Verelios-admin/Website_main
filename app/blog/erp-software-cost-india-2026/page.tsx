@@ -86,7 +86,7 @@ export default function Post() {
         <section className="tile" style={{ paddingTop: 24, paddingBottom: 64 }}>
           <div className="wrap" style={{ maxWidth: 760, margin: '0 auto' }}>
             <Prose>
-              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'rgba(255,255,255,0.55)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-09-07">7 September 2026</time> · Updated <time dateTime="2026-11-19">19 November 2026</time></p>
+              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'var(--v-meta)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-09-07">7 September 2026</time> · Updated <time dateTime="2026-11-19">19 November 2026</time></p>
 
               <p>
                 The short answer: in 2026 an Indian SME will pay <strong>₹3,000 to ₹25,000 per month</strong> for a subscription ERP, or <strong>₹1,00,000 to ₹10,00,000 once</strong> for a custom build. Both numbers are close to meaningless on their own, because the licence fee is rarely the expensive part. What actually decides the bill is how far your process sits from the software&apos;s assumptions.

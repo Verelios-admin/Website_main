@@ -100,7 +100,7 @@ export default function Post() {
         <section className="tile" style={{ paddingTop: 24, paddingBottom: 64 }}>
           <div className="wrap" style={{ maxWidth: 760, margin: '0 auto' }}>
             <Prose>
-              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'rgba(255,255,255,0.55)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-07-17">17 July 2026</time> · Updated <time dateTime="2026-10-28">28 October 2026</time></p>
+              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'var(--v-meta)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-07-17">17 July 2026</time> · Updated <time dateTime="2026-10-28">28 October 2026</time></p>
               <p>
                 AI development is the newest corner of Kanpur&apos;s tech scene, and it&apos;s still thin — many of the &ldquo;AI companies in Kanpur&rdquo; you&apos;ll find online are actually out-of-town firms running a template page for the city. That makes choosing well both harder and more important. Here&apos;s an honest roundup of who is genuinely building AI for Kanpur businesses in 2026.
               </p>

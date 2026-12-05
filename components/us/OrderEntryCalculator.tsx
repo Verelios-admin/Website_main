@@ -15,12 +15,12 @@ const num = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
 
 const inputStyle: React.CSSProperties = {
   width: '100%',
-  background: 'rgba(255,255,255,0.05)',
-  border: '1px solid rgba(255,255,255,0.12)',
+  background: 'var(--v-chalk)',
+  border: '1px solid var(--v-hair)',
   borderRadius: 'var(--radius-pill)',
   padding: '10px 16px',
   height: 44,
-  color: '#fff',
+  color: 'var(--v-ink)',
   fontFamily: 'var(--font-text)',
   fontSize: 16,
   outline: 'none',
@@ -30,7 +30,7 @@ const inputStyle: React.CSSProperties = {
 const labelStyle: React.CSSProperties = {
   display: 'block',
   fontSize: 12,
-  color: 'rgba(255,255,255,0.6)',
+  color: 'var(--v-body)',
   letterSpacing: '0.04em',
   textTransform: 'uppercase',
   fontWeight: 600,
@@ -68,14 +68,14 @@ function Field({
         min={min}
         max={max}
         step={step}
-        value={Number.isFinite(value) ? value : ''}
+        value={Number.isFinite(value) ? value: ''}
         onChange={(e) => {
           const n = parseFloat(e.target.value);
           onChange(Number.isFinite(n) ? Math.min(Math.max(n, min), max) : 0);
         }}
         style={inputStyle}
       />
-      <span style={{ display: 'block', marginTop: 6, fontSize: 12.5, color: 'rgba(255,255,255,0.5)', lineHeight: 1.45 }}>
+      <span style={{ display: 'block', marginTop: 6, fontSize: 12.5, color: 'var(--v-meta)', lineHeight: 1.45 }}>
         {hint}
       </span>
     </div>
@@ -88,17 +88,17 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
       style={{
         padding: 18,
         borderRadius: 'var(--radius-lg)',
-        background: 'rgba(41,151,255,0.08)',
-        border: '1px solid rgba(41,151,255,0.25)',
+        background: 'rgba(236, 78, 28, 0.048)',
+        border: '1px solid rgba(236, 78, 28, 0.25)',
       }}
     >
-      <div style={{ fontSize: 12, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)', fontWeight: 600 }}>
+      <div style={{ fontSize: 12, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--v-body)', fontWeight: 600 }}>
         {label}
       </div>
-      <div style={{ fontFamily: 'var(--font-display)', fontSize: 30, fontWeight: 600, color: '#fff', marginTop: 6, letterSpacing: '-0.02em' }}>
+      <div style={{ fontFamily: 'var(--font-display)', fontSize: 30, fontWeight: 600, color: 'var(--v-ink)', marginTop: 6, letterSpacing: '-0.02em' }}>
         {value}
       </div>
-      {sub && <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.6)', marginTop: 4, lineHeight: 1.45 }}>{sub}</div>}
+      {sub && <div style={{ fontSize: 13, color: 'var(--v-body)', marginTop: 4, lineHeight: 1.45 }}>{sub}</div>}
     </div>
   );
 }
@@ -134,8 +134,8 @@ export function OrderEntryCalculator() {
       style={{
         padding: '28px 24px',
         borderRadius: 'var(--radius-lg)',
-        background: 'linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02))',
-        border: '1px solid rgba(255,255,255,0.1)',
+        background: 'linear-gradient(180deg, rgba(29, 28, 26, 0.03), rgba(29, 28, 26, 0.012))',
+        border: '1px solid var(--v-hair)',
         margin: '28px 0 8px',
       }}
     >
@@ -151,9 +151,9 @@ export function OrderEntryCalculator() {
             type="checkbox"
             checked={includeBenefits}
             onChange={(e) => setIncludeBenefits(e.target.checked)}
-            style={{ width: 18, height: 18, accentColor: '#2997ff' }}
+            style={{ width: 18, height: 18, accentColor: '#cf4014' }}
           />
-          <label htmlFor="calc-benefits" style={{ fontSize: 14, color: 'rgba(255,255,255,0.8)', lineHeight: 1.4 }}>
+          <label htmlFor="calc-benefits" style={{ fontSize: 14, color: 'var(--v-body)', lineHeight: 1.4 }}>
             Include benefits and payroll costs (wages are about 70% of total pay cost, BLS)
           </label>
         </div>
@@ -173,7 +173,7 @@ export function OrderEntryCalculator() {
         <a href="#enquire" className="btn-pill press" style={{ fontWeight: 600 }}>
           Test it free on 10 of your orders
         </a>
-        <span style={{ fontSize: 13, color: 'rgba(255,255,255,0.55)' }}>
+        <span style={{ fontSize: 13, color: 'var(--v-meta)' }}>
           Nothing you type here is stored or sent anywhere.
         </span>
       </div>

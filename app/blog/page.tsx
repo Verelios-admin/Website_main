@@ -213,10 +213,10 @@ export default function BlogIndexPage() {
                   display: 'block',
                   padding: 28,
                   borderRadius: 'var(--radius-lg)',
-                  background: 'rgba(255,255,255,0.04)',
-                  border: '1px solid rgba(255,255,255,0.08)',
+                  background: 'var(--v-chalk)',
+                  border: '1px solid var(--v-hair)',
                   textDecoration: 'none',
-                  color: '#fff',
+                  color: 'var(--v-ink)',
                   transition: 'transform 220ms ease, border-color 220ms ease, background 220ms ease',
                 }}
                 className="blog-card"
@@ -224,7 +224,7 @@ export default function BlogIndexPage() {
                 <div
                   style={{
                     fontSize: 12,
-                    color: 'rgba(255,255,255,0.5)',
+                    color: 'var(--v-meta)',
                     letterSpacing: '0.04em',
                     textTransform: 'uppercase',
                     fontWeight: 600,
@@ -239,7 +239,7 @@ export default function BlogIndexPage() {
                     fontWeight: 600,
                     letterSpacing: '-0.015em',
                     margin: '14px 0 12px',
-                    color: '#fff',
+                    color: 'var(--v-ink)',
                   }}
                 >
                   {p.title}
@@ -249,7 +249,7 @@ export default function BlogIndexPage() {
                     fontFamily: 'var(--font-text)',
                     fontSize: 15,
                     lineHeight: 1.55,
-                    color: 'rgba(255,255,255,0.7)',
+                    color: 'var(--v-body)',
                     margin: 0,
                   }}
                 >
@@ -259,7 +259,7 @@ export default function BlogIndexPage() {
                   style={{
                     marginTop: 18,
                     fontSize: 14,
-                    color: '#2997ff',
+                    color: 'var(--v-ember-deep)',
                     fontWeight: 500,
                   }}
                 >

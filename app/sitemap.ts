@@ -55,7 +55,8 @@ const PAGES: Array<{ path: string; lastmod: string; priority: number }> = [
   { path: '/services/ui-ux-design', lastmod: '2026-09-07', priority: 0.7 },
 
   // Location pages (local intent: "… in Kanpur").
-  { path: '/locations/kanpur', lastmod: '2026-10-28', priority: 0.9 },
+  // 2026-12-05 (Phase 20.1): front-loaded 150-word answer block added.
+  { path: '/locations/kanpur', lastmod: '2026-12-05', priority: 0.9 },
   { path: '/locations/kanpur/website-development', lastmod: '2026-11-19', priority: 0.9 },
   { path: '/locations/kanpur/mobile-app-development', lastmod: '2026-11-19', priority: 0.8 },
   { path: '/locations/kanpur/ai-development', lastmod: '2026-10-28', priority: 0.8 },
@@ -71,6 +72,8 @@ const PAGES: Array<{ path: string; lastmod: string; priority: number }> = [
   // 2026-10-28: Kanpur-only walkthrough + local FAQs (GSC flagged it as a duplicate).
   { path: '/locations/kanpur/crm-software-development', lastmod: '2026-10-28', priority: 0.9 },
 
+  // 2026-12-05 (Phase 20.2): ten posts refreshed with real updates (facts re-checked,
+  // 134–167-word opening answers, competitor entries re-verified) — dateModified matches.
   // Blog. lastmod = the date the post's prose last really changed: its
   // UPDATED/MODIFIED constant if it has one, otherwise PUBLISHED, in the matching
   // app/blog/<slug>/page.tsx. Keep it equal to the post's schema dateModified.
@@ -81,23 +84,23 @@ const PAGES: Array<{ path: string; lastmod: string; priority: number }> = [
   // space) plus three Kanpur-local guides, which is where this domain can
   // realistically rank today. Priority 0.7 matches the other cost guide.
   { path: '/blog/erp-software-cost-india-2026', lastmod: '2026-11-19', priority: 0.7 },
-  { path: '/blog/mobile-app-development-cost-india-2026', lastmod: '2026-09-07', priority: 0.7 },
+  { path: '/blog/mobile-app-development-cost-india-2026', lastmod: '2026-12-05', priority: 0.7 },
   { path: '/blog/tally-to-custom-erp-kanpur-factories', lastmod: '2026-11-19', priority: 0.7 },
-  { path: '/blog/gst-billing-software-kanpur-traders', lastmod: '2026-09-07', priority: 0.7 },
-  { path: '/blog/why-businesses-lose-enquiries-crm-kanpur', lastmod: '2026-09-07', priority: 0.7 },
+  { path: '/blog/gst-billing-software-kanpur-traders', lastmod: '2026-12-05', priority: 0.7 },
+  { path: '/blog/why-businesses-lose-enquiries-crm-kanpur', lastmod: '2026-12-05', priority: 0.7 },
   { path: '/blog/best-ai-development-companies-kanpur-2026', lastmod: '2026-10-28', priority: 0.7 },
-  { path: '/blog/best-website-development-companies-kanpur-2026', lastmod: '2026-07-17', priority: 0.7 },
-  { path: '/blog/best-app-development-companies-kanpur-2026', lastmod: '2026-07-17', priority: 0.7 },
-  { path: '/blog/best-erp-software-companies-kanpur-2026', lastmod: '2026-07-17', priority: 0.7 },
+  { path: '/blog/best-website-development-companies-kanpur-2026', lastmod: '2026-12-05', priority: 0.7 },
+  { path: '/blog/best-app-development-companies-kanpur-2026', lastmod: '2026-12-05', priority: 0.7 },
+  { path: '/blog/best-erp-software-companies-kanpur-2026', lastmod: '2026-12-05', priority: 0.7 },
   { path: '/blog/ai-automation-for-indian-businesses-2026', lastmod: '2026-10-28', priority: 0.7 },
-  { path: '/blog/ai-chatbot-for-business-india', lastmod: '2026-06-26', priority: 0.6 },
+  { path: '/blog/ai-chatbot-for-business-india', lastmod: '2026-12-05', priority: 0.6 },
   // Prose rewritten 2026-06-13 to align every figure with the ₹49,999 floor,
   // so lastmod tracks that rather than the original publish date.
   // 2026-11-19: these three were edited 2026-08-30 (their dateModified), but
   // lastmod still showed the older date. Keep lastmod = the prose's last real edit.
-  { path: '/blog/custom-website-development-cost-india-2026', lastmod: '2026-08-30', priority: 0.7 },
-  { path: '/blog/how-to-choose-web-development-agency-india', lastmod: '2026-08-30', priority: 0.6 },
-  { path: '/blog/how-we-ship-websites-in-3-weeks', lastmod: '2026-08-30', priority: 0.6 },
+  { path: '/blog/custom-website-development-cost-india-2026', lastmod: '2026-12-05', priority: 0.7 },
+  { path: '/blog/how-to-choose-web-development-agency-india', lastmod: '2026-12-05', priority: 0.6 },
+  { path: '/blog/how-we-ship-websites-in-3-weeks', lastmod: '2026-12-05', priority: 0.6 },
 
   // Phase 17 (2026-11-10): "For US businesses". The only pages written for US
   // buyers (USD, US hours); everything else targets India.

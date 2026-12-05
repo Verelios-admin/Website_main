@@ -58,17 +58,17 @@ export function LocalTrustBlock({
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
               gap: 20,
-              background: 'rgba(255,255,255,0.04)',
-              border: '1px solid rgba(255,255,255,0.1)',
+              background: 'var(--v-chalk)',
+              border: '1px solid var(--v-hair)',
               borderRadius: 'var(--radius-lg)',
               padding: '28px 26px',
             }}
           >
             <div>
-              <div style={{ fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'rgba(255,255,255,0.5)', fontWeight: 600, marginBottom: 8 }}>
+              <div style={{ fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--v-meta)', fontWeight: 600, marginBottom: 8 }}>
                 Visit us in Kanpur
               </div>
-              <address style={{ fontStyle: 'normal', fontSize: 15, lineHeight: 1.6, color: 'rgba(255,255,255,0.8)' }}>
+              <address style={{ fontStyle: 'normal', fontSize: 15, lineHeight: 1.6, color: 'var(--v-body)' }}>
                 126/103-1, Nand Lal Chauraha, B Block, Govind Nagar<br />
                 Kanpur, Uttar Pradesh 208006<br />
                 {/* The six Kanpur leaf pages show the address but had no way to
@@ -79,28 +79,28 @@ export function LocalTrustBlock({
                   href={DIRECTIONS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ color: '#2997ff', textDecoration: 'none' }}
+                  style={{ color: 'var(--v-ember-deep)', textDecoration: 'none' }}
                 >
                   Get directions →
                 </a>
               </address>
             </div>
             <div>
-              <div style={{ fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'rgba(255,255,255,0.5)', fontWeight: 600, marginBottom: 8 }}>
+              <div style={{ fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--v-meta)', fontWeight: 600, marginBottom: 8 }}>
                 Open
               </div>
-              <div style={{ fontSize: 15, lineHeight: 1.6, color: 'rgba(255,255,255,0.8)' }}>
+              <div style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--v-body)' }}>
                 Open 24 hours · Every day<br />
-                <a href="tel:+918299522798" style={{ color: '#2997ff', textDecoration: 'none' }}>+91 82995 22798</a>
+                <a href="tel:+918299522798" style={{ color: 'var(--v-ember-deep)', textDecoration: 'none' }}>+91 82995 22798</a>
               </div>
             </div>
             <div>
-              <div style={{ fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'rgba(255,255,255,0.5)', fontWeight: 600, marginBottom: 8 }}>
+              <div style={{ fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--v-meta)', fontWeight: 600, marginBottom: 8 }}>
                 Rated {GBP_RATING} ★
               </div>
-              <div style={{ fontSize: 15, lineHeight: 1.6, color: 'rgba(255,255,255,0.8)' }}>
+              <div style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--v-body)' }}>
                 {GBP_REVIEW_COUNT} client reviews<br />
-                <a href={GBP_URL} target="_blank" rel="noopener noreferrer" style={{ color: '#2997ff', textDecoration: 'none' }}>
+                <a href={GBP_URL} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--v-ember-deep)', textDecoration: 'none' }}>
                   See us on Google →
                 </a>
               </div>
@@ -120,9 +120,9 @@ export function LocalTrustBlock({
           </Prose>
 
           <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 12, margin: '4px 0 22px' }}>
-            <span style={{ fontFamily: 'var(--font-display)', fontSize: 34, fontWeight: 700, lineHeight: 1, color: '#fff' }}>{GBP_RATING}</span>
+            <span style={{ fontFamily: 'var(--font-display)', fontSize: 34, fontWeight: 700, lineHeight: 1, color: 'var(--v-ink)' }}>{GBP_RATING}</span>
             <span aria-hidden="true" style={{ color: '#f5a623', fontSize: 20, letterSpacing: 3 }}>★★★★★</span>
-            <span style={{ fontSize: 15, color: 'rgba(255,255,255,0.65)' }}>from {GBP_REVIEW_COUNT} verified client reviews</span>
+            <span style={{ fontSize: 15, color: 'var(--v-body)' }}>from {GBP_REVIEW_COUNT} verified client reviews</span>
           </div>
 
           <div
@@ -139,17 +139,17 @@ export function LocalTrustBlock({
                   margin: 0,
                   padding: 22,
                   borderRadius: 'var(--radius-lg)',
-                  background: 'rgba(255,255,255,0.04)',
-                  border: '1px solid rgba(255,255,255,0.08)',
+                  background: 'var(--v-chalk)',
+                  border: '1px solid var(--v-hair)',
                 }}
               >
                 <div aria-hidden="true" style={{ color: '#f5a623', fontSize: 15, letterSpacing: 2, marginBottom: 10 }}>★★★★★</div>
-                <blockquote style={{ margin: 0, fontSize: 15, lineHeight: 1.65, color: 'rgba(255,255,255,0.82)' }}>
+                <blockquote style={{ margin: 0, fontSize: 15, lineHeight: 1.65, color: 'var(--v-body)' }}>
                   &ldquo;{r.body}&rdquo;
                 </blockquote>
-                <figcaption style={{ marginTop: 14, fontSize: 14, fontWeight: 600, color: '#fff' }}>
+                <figcaption style={{ marginTop: 14, fontSize: 14, fontWeight: 600, color: 'var(--v-ink)' }}>
                   {r.author}
-                  <span style={{ fontWeight: 400, color: 'rgba(255,255,255,0.5)' }}> · Kanpur</span>
+                  <span style={{ fontWeight: 400, color: 'var(--v-meta)' }}> · Kanpur</span>
                 </figcaption>
               </figure>
             ))}
@@ -160,7 +160,7 @@ export function LocalTrustBlock({
               href={GBP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color: '#2997ff', textDecoration: 'none', fontSize: 14, fontWeight: 500 }}
+              style={{ color: 'var(--v-ember-deep)', textDecoration: 'none', fontSize: 14, fontWeight: 500 }}
             >
               Read all our reviews on Google →
             </a>
@@ -172,7 +172,7 @@ export function LocalTrustBlock({
               href={REVIEW_URL}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color: '#2997ff', textDecoration: 'none', fontSize: 14, fontWeight: 500 }}
+              style={{ color: 'var(--v-ember-deep)', textDecoration: 'none', fontSize: 14, fontWeight: 500 }}
             >
               Worked with us? Leave a review →
             </a>

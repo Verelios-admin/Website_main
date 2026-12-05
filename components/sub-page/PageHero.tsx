@@ -43,7 +43,7 @@ export function PageHero({
       // responsive .tile overrides use `padding` shorthand with !important, which
       // beats an inline style and used to collapse this to 56px on phones, hiding
       // the breadcrumb behind the 100px fixed header.
-      className="tile tile-hero"
+      className="tile tile-hero v3-dots v3-subhero"
       style={{
         paddingBottom: 56,
         position: 'relative',
@@ -54,13 +54,13 @@ export function PageHero({
         aria-hidden="true"
         style={{
           position: 'absolute',
-          top: -80,
+          top: -120,
           left: '50%',
           transform: 'translateX(-50%)',
-          width: 700,
-          height: 380,
+          width: 760,
+          height: 420,
           background:
-            'radial-gradient(50% 60% at 50% 50%, rgba(41,151,255,0.18), transparent 70%)',
+            'radial-gradient(50% 60% at 50% 50%, rgba(249, 214, 194, 0.55), transparent 70%)',
           filter: 'blur(40px)',
           pointerEvents: 'none',
         }}
@@ -75,7 +75,7 @@ export function PageHero({
               gap: 8,
               alignItems: 'center',
               fontSize: 13,
-              color: 'rgba(255,255,255,0.55)',
+              color: 'var(--v-meta)',
               marginBottom: 18,
               flexWrap: 'wrap',
               justifyContent: 'center',
@@ -89,8 +89,8 @@ export function PageHero({
                   style={{
                     color:
                       i === breadcrumbs.length - 1
-                        ? 'rgba(255,255,255,0.8)'
-                        : 'rgba(255,255,255,0.55)',
+                        ? 'var(--v-ink)'
+                        : 'var(--v-meta)',
                     textDecoration: 'none',
                   }}
                 >
@@ -101,38 +101,27 @@ export function PageHero({
           </nav>
         )}
 
-        <div className="eyebrow eyebrow-on-dark" style={{ marginBottom: 16 }}>{eyebrow}</div>
+        <div className="v3-label" style={{ marginBottom: 18 }}>{eyebrow}</div>
         <h1
-          className="display-hero"
+          className="v3-display"
           style={{
-            color: '#fff',
-            fontSize: 'clamp(36px, 6vw, 68px)',
-            fontWeight: 600,
-            lineHeight: 1.06,
-            letterSpacing: '-0.025em',
+            fontSize: 'clamp(36px, 5.4vw, 70px)',
+            lineHeight: 1.02,
           }}
         >
           {title}
           {highlight && (
             <>
               {' '}
-              <span
-                style={{
-                  backgroundImage:
-                    'linear-gradient(135deg, #2997ff 0%, #7cc1ff 60%, #b794ff 100%)',
-                  WebkitBackgroundClip: 'text',
-                  backgroundClip: 'text',
-                  color: 'transparent',
-                }}
-              >
+              <span className="v3-accent">
                 {highlight}
               </span>
             </>
           )}
         </h1>
         <p
-          className="lead lead-on-dark"
-          style={{ marginTop: 22, color: 'rgba(255,255,255,0.7)', maxWidth: 720, margin: '22px auto 0' }}
+          className="v3-lead"
+          style={{ maxWidth: 720, margin: '24px auto 0' }}
         >
           {lead}
         </p>

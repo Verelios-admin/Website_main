@@ -213,7 +213,8 @@ const orgJsonLd = {
     name: 'Sahil Chauhan',
     url: `${SITE_URL}/about`,
   },
-  slogan: 'From idea to launch in under 3 weeks',
+  // Matches the homepage H1 the owner approved on 2026-12-05.
+  slogan: 'The AI-first software studio.',
 };
 
 const websiteJsonLd = {

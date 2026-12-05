@@ -8,8 +8,8 @@ import { US_CONTACT_EMAIL, US_HOURS, US_PHONE_DISPLAY, US_PRICING, US_WHATSAPP_D
 const cardStyle: React.CSSProperties = {
   padding: 20,
   borderRadius: 'var(--radius-lg)',
-  background: 'rgba(255,255,255,0.04)',
-  border: '1px solid rgba(255,255,255,0.08)',
+  background: 'var(--v-chalk)',
+  border: '1px solid var(--v-hair)',
 };
 
 const h3Style: React.CSSProperties = {
@@ -18,14 +18,14 @@ const h3Style: React.CSSProperties = {
   fontWeight: 600,
   letterSpacing: '-0.015em',
   margin: '0 0 8px',
-  color: '#fff',
+  color: 'var(--v-ink)',
 };
 
 const pStyle: React.CSSProperties = {
   fontFamily: 'var(--font-text)',
   fontSize: 14,
   lineHeight: 1.55,
-  color: 'rgba(255,255,255,0.65)',
+  color: 'var(--v-body)',
   margin: 0,
 };
 
@@ -59,7 +59,7 @@ const ITEMS: Array<[string, string]> = [
 export function UsWorkingWithUs({ heading = 'Working with a team in India' }: { heading?: string }) {
   return (
     <div style={{ margin: '36px 0 8px' }}>
-      <h2 className="display-section" style={{ color: '#fff', fontSize: 'clamp(26px, 3.2vw, 34px)', margin: '0 0 18px' }}>
+      <h2 className="display-section" style={{ color: 'var(--v-ink)', fontSize: 'clamp(26px, 3.2vw, 34px)', margin: '0 0 18px' }}>
         {heading}
       </h2>
       <div

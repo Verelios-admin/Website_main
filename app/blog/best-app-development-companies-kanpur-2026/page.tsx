@@ -4,12 +4,16 @@ import { SubPageLayout } from '@/components/sub-page/SubPageLayout';
 import { PageHero } from '@/components/sub-page/PageHero';
 import { Prose } from '@/components/sub-page/Prose';
 import { ClosingCta } from '@/components/sub-page/ClosingCta';
-import { AUTHOR_REF } from '@/lib/schema';
+import { AUTHOR_REF, GBP_RATING, GBP_REVIEW_COUNT } from '@/lib/schema';
 
 const SLUG = 'best-app-development-companies-kanpur-2026';
 const URL_PATH = `/blog/${SLUG}`;
 const SITE = 'https://www.verelios.com';
 const PUBLISHED = '2026-07-17';
+// Bump whenever the substance changes; leave PUBLISHED alone. 2026-12-05: every
+// listed firm re-checked on its live website, entries corrected to what the
+// sites now say, and an opening key-answer added.
+const UPDATED = '2026-12-05';
 
 export const metadata: Metadata = {
   title: 'Best App Development Companies in Kanpur',
@@ -26,7 +30,7 @@ export const metadata: Metadata = {
     siteName: 'Verelios Labs',
     images: [{ url: '/logo.webp', width: 1200, height: 630, alt: 'Verelios Labs — Best App Development Companies in Kanpur' }],
     publishedTime: `${PUBLISHED}T00:00:00+05:30`,
-    modifiedTime: `${PUBLISHED}T00:00:00+05:30`,
+    modifiedTime: `${UPDATED}T00:00:00+05:30`,
   },
 };
 
@@ -38,7 +42,7 @@ const articleJsonLd = {
   description:
     'An honest roundup of the best mobile app development companies in Kanpur in 2026 and how to choose the right one.',
   datePublished: `${PUBLISHED}T00:00:00+05:30`,
-  dateModified: `${PUBLISHED}T00:00:00+05:30`,
+  dateModified: `${UPDATED}T00:00:00+05:30`,
   inLanguage: 'en-IN',
   isAccessibleForFree: true,
   articleSection: 'Mobile App Development',
@@ -80,10 +84,13 @@ export default function Post() {
         <section className="tile" style={{ paddingTop: 24, paddingBottom: 64 }}>
           <div className="wrap" style={{ maxWidth: 760, margin: '0 auto' }}>
             <Prose>
-              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'rgba(255,255,255,0.55)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-07-17">17 July 2026</time></p>
-              <p>
-                Building a mobile app is a bigger commitment than a website — it&apos;s a product you&apos;ll maintain for years. So the company you choose in Kanpur matters even more. Here&apos;s an honest roundup of the app development companies worth considering in 2026, and how to choose between them.
-              </p>
+              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'var(--v-meta)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-07-17">17 July 2026</time> · Updated <time dateTime="2026-12-05">5 December 2026</time></p>
+              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'var(--v-meta)', margin: '0 0 8px' }}>Updated 5 December 2026: every company re-checked on its live website; the Encoders and W3villa entries corrected for where their offices are, and our own prices, timelines and support period added.</p>
+              <div className="key-answer">
+                <p>
+                  Building a mobile app is a bigger commitment than a website — it&apos;s a product you&apos;ll maintain for years. So the company you choose in Kanpur matters even more. Here&apos;s an honest roundup of the app development companies worth considering in 2026, and how to choose between them. In short, look for a team that builds iOS and Android from one codebase, shows key screens before you pay, quotes a fixed price against a written feature list, handles store submission, and registers the code and developer accounts in your name. As a price benchmark, Verelios Labs in Govind Nagar builds apps for both stores from ₹99,999, typically shipped in 3–5 weeks; apps with payments, live tracking or deep back-end integration typically cost ₹1,50,000–₹30,00,000. Verelios gives a free mockup within 48 hours, payments of 30/30/40, 7 days of free post-launch support and full code ownership, and is rated {GBP_RATING} from {GBP_REVIEW_COUNT} Google reviews. We publish this page, so compare every firm below yourself.
+                </p>
+              </div>
               <h2>How this list was put together</h2>
               <div className="callout">
                 <p>
@@ -93,7 +100,8 @@ export default function Post() {
                 <p>
                   <strong>How the other companies here were researched:</strong> everything we say
                   about a firm other than ourselves comes from that company&apos;s own public
-                  website and public listings, read in July 2026. We have not worked with them, we
+                  website and public listings, first read in July 2026 and re-checked on each
+                  firm&apos;s live website in December 2026. We have not worked with them, we
                   have not audited their code, and we do not invent review counts, prices or
                   project details for them. Where we do not know something, the entry says less
                   rather than guessing. Company details change, so verify anything that matters to
@@ -137,22 +145,22 @@ export default function Post() {
                     </tr>
                     <tr>
                       <td>Encoders</td>
-                      <td>A Kanpur firm specialising in Android and iPhone mobile app development, positioned around robust, scalable apps</td>
-                      <td>A dedicated app shop where mobile is the core focus</td>
+                      <td>A firm specialising in Android and iPhone app development; the only Encoders website we found lists its offices in Kolkata, not Kanpur</td>
+                      <td>A dedicated app shop, if you don&apos;t need to meet the team in person</td>
                     </tr>
                     <tr>
                       <td>Developer Brothers</td>
-                      <td>A Kanpur IT company covering graphic design, website design and development, and Android and iOS apps</td>
+                      <td>A Kanpur IT company (head office in Kidwai Nagar) covering graphic design, website design and development, and Android and iOS apps</td>
                       <td>Design and app work from a single local team</td>
                     </tr>
                     <tr>
                       <td>W3villa Technologies</td>
-                      <td>A Kanpur software company comfortable across React Native, Ruby on Rails, Vue.js and more, shipping apps as well as blockchain and generative-AI projects</td>
+                      <td>A Noida-headquartered software company with a Kanpur branch, working across React Native, Ruby on Rails, Vue.js and more, and shipping apps as well as blockchain and generative-AI projects</td>
                       <td>A more technically ambitious or unusual app build</td>
                     </tr>
                     <tr>
                       <td>Webixy Technologies</td>
-                      <td>A Kanpur software and digital marketing company offering mobile app development along with web, e-commerce and SEO</td>
+                      <td>A Kanpur software and digital marketing company (head office in Civil Lines) offering mobile app development along with web, e-commerce and SEO</td>
                       <td>App development bundled with a marketing push at launch</td>
                     </tr>
                   </tbody>
@@ -161,27 +169,27 @@ export default function Post() {
 
               <h3>Verelios Labs</h3>
               <p>
-                Measured against the criteria above: on <strong>local presence</strong>, a real office in <strong>Govind Nagar, Kanpur</strong> you can visit; on <strong>tech stack</strong>, iOS and Android built from a single <strong>React Native or Flutter codebase</strong>, so you get both platforms for close to the cost and time of one; on <strong>delivery model</strong>, a <strong>free 48-hour mockup</strong> and milestone payments; on <strong>code ownership</strong>, code and developer accounts you own outright; on <strong>pricing</strong>, a fixed quote against an agreed scope; and on <strong>support</strong>, full store submission handled for you plus a local team for post-launch updates. Apps typically ship to both stores in 3–5 weeks. That is the basis for our inclusion — judge it against the firms below. See the <Link href="/locations/kanpur/mobile-app-development">mobile app development in Kanpur</Link> page.
+                Measured against the criteria above: on <strong>local presence</strong>, a real office in <strong>Govind Nagar, Kanpur</strong> you can visit; on <strong>tech stack</strong>, iOS and Android built from a single <strong>React Native or Flutter codebase</strong>, so you get both platforms for close to the cost and time of one; on <strong>delivery model</strong>, a <strong>free 48-hour mockup</strong> and milestone payments of 30/30/40; on <strong>code ownership</strong>, code and developer accounts you own outright; on <strong>pricing</strong>, a fixed quote against an agreed scope, with apps for both stores from ₹99,999 and larger apps with payments, live tracking or deep back-end integration typically ₹1,50,000–₹30,00,000; and on <strong>support</strong>, full store submission handled for you, 7 days of free support after launch, then optional maintenance from a local team for updates. Apps typically ship to both stores in 3–5 weeks. That is the basis for our inclusion — judge it against the firms below. See the <Link href="/locations/kanpur/mobile-app-development">mobile app development in Kanpur</Link> page.
               </p>
 
               <h3>Encoders</h3>
               <p>
-                A Kanpur firm specialising in Android and iPhone mobile app development, positioned around robust, scalable apps. A reasonable option if mobile is their core focus and you want a dedicated app shop.
+                A firm specialising in Android and iPhone mobile app development, positioned around reliable, scalable apps; its homepage currently leads with custom AI development as well. When we re-checked in December 2026 we could not confirm a Kanpur office: the only Encoders website we found (encoders.co.in) lists its corporate and registered offices in Kolkata, and we found no Kanpur listing under this name. Confirm where the team sits before you engage. A reasonable option if you want a dedicated app shop and don&apos;t need to meet in person.
               </p>
 
               <h3>Developer Brothers</h3>
               <p>
-                A Kanpur IT company covering graphic design, website design and development, and Android and iOS app development alongside digital marketing. Suited to businesses wanting design and app work from a single local team.
+                A Kanpur IT company with its head office in Kidwai Nagar (and a branch in Jeddah, per its contact page), covering graphic design, website design and development, and Android and iOS app development alongside digital marketing; it also lists custom ERP development. Suited to businesses wanting design and app work from a single local team.
               </p>
 
               <h3>W3villa Technologies</h3>
               <p>
-                A Kanpur software company comfortable across many frameworks — React Native, Ruby on Rails, Vue.js and more — with a track record of shipping apps as well as blockchain and generative-AI projects. A good fit for more technically ambitious or unusual app builds.
+                A software company headquartered in Noida, with a branch office in Kaushalpuri, Kanpur, comfortable across many frameworks — React Native, Ruby on Rails, Vue.js and more. Its site cites more than 200 projects delivered, spanning apps as well as blockchain and generative-AI work. A good fit for more technically ambitious or unusual app builds; ask which office would run your project.
               </p>
 
               <h3>Webixy Technologies</h3>
               <p>
-                A Kanpur-based software and digital marketing company offering mobile app development along with web, e-commerce and SEO services. Worth considering if you want app development bundled with a marketing push at launch.
+                A Kanpur-based software and digital marketing company, with its head office in Civil Lines and a branch in Delhi, offering mobile app development — native Android and iOS, React Native and Ionic — along with web, e-commerce and SEO services. Worth considering if you want app development bundled with a marketing push at launch.
               </p>
 
               <h2>How to choose an app development company in Kanpur</h2>

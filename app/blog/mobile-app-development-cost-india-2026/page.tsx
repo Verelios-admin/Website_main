@@ -9,7 +9,10 @@ const SLUG = 'mobile-app-development-cost-india-2026';
 const URL_PATH = `/blog/${SLUG}`;
 const SITE = 'https://www.verelios.com';
 const PUBLISHED = '2026-09-07';
-const UPDATED = '2026-09-07';
+// Bump whenever the substance changes; leave PUBLISHED alone.
+// 2026-12-05: answer block, store fees and 2026 store rules checked against
+// Apple and Google's own pages, Verelios prices aligned with public/llms.txt.
+const UPDATED = '2026-12-05';
 
 export const metadata: Metadata = {
   title: 'Mobile App Development Cost in India (2026)',
@@ -85,11 +88,14 @@ export default function Post() {
         <section className="tile" style={{ paddingTop: 24, paddingBottom: 64 }}>
           <div className="wrap" style={{ maxWidth: 760, margin: '0 auto' }}>
             <Prose>
-              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'rgba(255,255,255,0.55)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-09-07">7 September 2026</time></p>
+              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'var(--v-meta)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-09-07">7 September 2026</time> · Updated <time dateTime="2026-12-05">5 December 2026</time></p>
+              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'var(--v-meta)', margin: '0 0 24px' }}>What changed in this update: Apple and Google Play fees checked against their official pages, the 2026 store rules added (Apple&apos;s Xcode 26 requirement, Google&apos;s Android 16 target and its 14-day closed test for new personal accounts), and our own prices and support terms brought in line with our rate card.</p>
 
-              <p>
-                If you have searched this before, you will have seen figures anywhere from ₹50,000 to ₹2 crore. Both are real — they are just answers to different questions. A booking app for one restaurant chain and a consumer marketplace with payments, chat and live tracking are not the same product, and quoting them in one range is how people end up shocked.
-              </p>
+              <div className="key-answer">
+                <p>
+                  If you have searched this before, you will have seen figures anywhere from ₹50,000 to ₹2 crore. Both are real — they are just answers to different questions. A booking app for one restaurant chain and a consumer marketplace with payments, chat and live tracking are not the same product, and quoting them in one range is how people end up shocked. In India in 2026, an MVP with one core flow typically costs ₹1,20,000–₹2,50,000, a simple app ₹1,50,000–₹3,50,000, an app with login, payments and an admin panel ₹3,50,000–₹8,00,000, and an enterprise app ₹8,00,000–₹20,00,000 or more. Building once in React Native or Flutter for Android and iOS typically cuts 30–40% off the bill. Then add running costs: Apple&apos;s US$99 developer fee every year, Google Play&apos;s one-time US$25, hosting and maintenance. At Verelios Labs in Kanpur, an iOS and Android app starts at <strong>₹99,999</strong> and is live on both stores in 3–5 weeks; larger apps range from ₹1,50,000 to ₹30,00,000.
+                </p>
+              </div>
               <p>
                 Here is the honest breakdown by what you are actually building.
               </p>
@@ -155,8 +161,8 @@ export default function Post() {
                     <tr><th>Item</th><th>Cost</th><th>How often</th></tr>
                   </thead>
                   <tbody>
-                    <tr><td>Apple Developer Program</td><td className="price">about ₹8,900</td><td>every year, forever</td></tr>
-                    <tr><td>Google Play Console</td><td className="price">about ₹2,200</td><td>one time</td></tr>
+                    <tr><td>Apple Developer Program</td><td className="price">US$99, about ₹8,900</td><td>every year, forever</td></tr>
+                    <tr><td>Google Play Console</td><td className="price">US$25, about ₹2,200</td><td>one time</td></tr>
                     <tr><td>Backend hosting &amp; database</td><td className="price">₹1,500 – ₹15,000</td><td>monthly, grows with users</td></tr>
                     <tr><td>Maintenance &amp; OS updates</td><td className="price">₹15,000 – ₹40,000</td><td>monthly</td></tr>
                     <tr><td>Push notifications, SMS, email</td><td className="price">usage-based</td><td>monthly</td></tr>
@@ -165,6 +171,13 @@ export default function Post() {
               </div>
               <p>
                 That maintenance line is not optional padding. Apple and Google both ship breaking changes every year, and an app nobody updates stops working within about eighteen months. Budget for it from day one or you will be paying to rebuild instead.
+              </p>
+              <p>
+                Both stores put dates on it. Since 28 April 2026, Apple only accepts uploads built with
+                Xcode 26 and the iOS 26 SDK. From 31 August 2026, Google Play requires new apps and updates
+                to target Android 16 (API level 36), and an existing app that falls below Google&apos;s
+                minimum target stops being discoverable to Play users whose phones run a newer Android
+                version than the one it targets.
               </p>
 
               <h2>Why quotes for the same app differ by 5x</h2>
@@ -175,6 +188,14 @@ export default function Post() {
                 <li><strong>The cheap quote has no store submission.</strong> Getting through Apple review is a real task with real rejections.</li>
                 <li><strong>Nobody has scoped it.</strong> A quote given without asking questions is a guess, and the shortfall arrives as change requests.</li>
               </ul>
+              <p>
+                One Google Play rule changes launch dates more than people expect. If the app goes out
+                under a personal Play Console account created after 13 November 2023, Google first
+                requires a closed test with at least 12 testers opted in for 14 days in a row, then
+                reviews the request for production access, which usually takes seven days or less. Google
+                applies this to personal accounts; an organisation account, which needs a D-U-N-S number,
+                is the usual route for a business. Ask which account a quote assumes.
+              </p>
 
               <h2>How to spend less without buying something worse</h2>
               <ul>
@@ -187,7 +208,7 @@ export default function Post() {
 
               <h2>What we charge, for reference</h2>
               <p>
-                Our <a href="/services/mobile-app-development">app development</a> starts at <strong>₹99,999</strong> and most projects ship in three to five weeks, because we build cross-platform and keep version one tight. Fixed quote before any code, milestone payments of 30/30/40, publishing to both stores included, and the repository under your own organisation.
+                Our <a href="/services/mobile-app-development">app development</a> starts at <strong>₹99,999</strong> and most apps are live on both stores in three to five weeks, because we build cross-platform and keep version one tight. Apps with payments, live tracking or deep backend integration typically range from <strong>₹1,50,000 to ₹30,00,000</strong>. Fixed quote before any code, milestone payments of 30/30/40, publishing to both stores included, and the repository under your own organisation. After launch you get 7 days of free support, then optional monthly maintenance.
               </p>
               <p>
                 If the app is really a window onto a business system — orders against live stock, field staff against a central database — the honest answer is often that you need the system first. That is <a href="/services/erp">custom ERP</a> or a <a href="/services/custom-software-development">custom internal tool</a>, with the app as a client on top.

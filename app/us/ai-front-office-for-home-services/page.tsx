@@ -158,10 +158,10 @@ export default function UsHomeServicesPage() {
               {JOBS.map(([title, desc]) => (
                 <div
                   key={title}
-                  style={{ padding: 20, borderRadius: 'var(--radius-lg)', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}
+                  style={{ padding: 20, borderRadius: 'var(--radius-lg)', background: 'var(--v-chalk)', border: '1px solid var(--v-hair)' }}
                 >
-                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 600, letterSpacing: '-0.015em', margin: '0 0 8px', color: '#fff' }}>{title}</h3>
-                  <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, lineHeight: 1.55, color: 'rgba(255,255,255,0.65)', margin: 0 }}>{desc}</p>
+                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 600, letterSpacing: '-0.015em', margin: '0 0 8px', color: 'var(--v-ink)' }}>{title}</h3>
+                  <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, lineHeight: 1.55, color: 'var(--v-body)', margin: 0 }}>{desc}</p>
                 </div>
               ))}
             </div>

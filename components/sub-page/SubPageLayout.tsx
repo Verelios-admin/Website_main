@@ -9,12 +9,10 @@ export function SubPageLayout({ children }: { children: React.ReactNode }) {
   return (
     <main
       id="main-content"
-      style={{
-        minHeight: '100vh',
-        background:
-          'radial-gradient(120% 60% at 50% 0%, rgba(41,151,255,0.10) 0%, transparent 55%), linear-gradient(180deg, #0a0a0c 0%, #131316 100%)',
-        color: '#fff',
-      }}
+      // Phase 20.3 (2026-12-05): sub-pages join the light v3 design. `.v3-sub`
+      // flips the shared prose styles; `.v3` gives the homepage's tokens.
+      className="v3 v3-sub"
+      style={{ minHeight: '100vh', background: 'var(--v-paper)', color: 'var(--v-body)' }}
     >
       <Navigation />
       {children}

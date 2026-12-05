@@ -89,7 +89,7 @@ export default function Post() {
         <section className="tile" style={{ paddingTop: 24, paddingBottom: 64 }}>
           <div className="wrap" style={{ maxWidth: 760, margin: '0 auto' }}>
             <Prose>
-              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'rgba(255,255,255,0.55)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-09-07">7 September 2026</time> · Updated <time dateTime="2026-11-19">19 November 2026</time></p>
+              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'var(--v-meta)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-09-07">7 September 2026</time> · Updated <time dateTime="2026-11-19">19 November 2026</time></p>
 
               <p>
                 Let us start where most articles on this topic do not: <strong>Tally is good software, and most Kanpur units should stay on it.</strong> It handles accounting and GST properly, your CA knows it cold, and there is a consultant on every second street who can fix it. Replacing it because someone said the word &ldquo;ERP&rdquo; at a trade fair is how businesses waste six months.

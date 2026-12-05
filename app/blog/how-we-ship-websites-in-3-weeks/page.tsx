@@ -12,7 +12,7 @@ const PUBLISHED = '2026-05-26';
 // Bump whenever the substance changes; leave PUBLISHED alone. Content under
 // three months old is materially more likely to be cited, so a stale dateModified
 // on a still-accurate guide costs visibility for no reason.
-const UPDATED = '2026-08-30';
+const UPDATED = '2026-12-05';
 
 export const metadata: Metadata = {
   title: 'Custom Website Development in Under 3 Weeks',
@@ -88,10 +88,13 @@ export default function Post() {
         <section className="tile" style={{ paddingTop: 24, paddingBottom: 64 }}>
           <div className="wrap" style={{ maxWidth: 760, margin: '0 auto' }}>
             <Prose>
-              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'rgba(255,255,255,0.55)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-05-26">26 May 2026</time> · Updated <time dateTime="2026-08-30">30 August 2026</time></p>
-              <p>
-                Most agencies in India take 8–12 weeks to build a custom website. We average 14–21 days. Same scope, same quality, same React + Next.js stack. The difference isn&apos;t speed of typing — it&apos;s the process.
-              </p>
+              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'var(--v-meta)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-05-26">26 May 2026</time> · Updated <time dateTime="2026-12-05">5 December 2026</time></p>
+              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'var(--v-meta)', margin: '0 0 24px' }}>What changed in this update: simple 5-page sites (live in 7–14 days) are now separated from the full 21-day schedule, standard e-commerce timing and our payment stages are added, and our project-count claim is corrected.</p>
+              <div className="key-answer">
+                <p>
+                  Most agencies in India take 8–12 weeks to build a custom website. We deliver most websites in <strong>7–21 days</strong>, and a simple 5-page site in <strong>7–14 days</strong>. Same scope, same quality, same React + Next.js stack. The difference isn&apos;t speed of typing — it&apos;s the process. A free 15-minute scoping call on day 1 pins down every page and the one action each visitor should take. A free homepage mockup follows within 48 hours, and nothing is coded until you approve it. The build runs on a public preview link with a 30-second WhatsApp video every day, so problems surface in days, not weeks. Anything outside the day-1 scope becomes a separately quoted change request. The full 21-day schedule below is for sites with more pages, integrations or content to gather; launch is followed by 7 days of free fixes. A 5-page site starts at ₹49,999, paid 30% / 30% / 40%, and you own the code.
+                </p>
+              </div>
               <p>
                 Here&apos;s exactly how it works.
               </p>
@@ -147,6 +150,13 @@ export default function Post() {
                   </tbody>
                 </table>
               </div>
+              <p>
+                That table is the full schedule, for a site with more pages, integrations or content still
+                being written. A simple 5-page business site runs the same stages with less in each and is
+                usually live in 7–14 days; most websites we build land somewhere between 7 and 21 days.
+                Payment follows the stages rather than the calendar: 30% to start, 30% at mid-delivery and
+                40% at launch.
+              </p>
               <h3>Day 1 — free 15-minute scoping call</h3>
               <p>
                 Almost always on WhatsApp or Google Meet. We ask three things: <strong>what does the business do</strong>, <strong>who is the visitor</strong>, and <strong>what one action do you want them to take</strong>. We turn that into a one-pager listing every page on the site and what each page is for.
@@ -214,7 +224,7 @@ export default function Post() {
 
               <h3>3. Same stack, every project</h3>
               <p>
-                We use <strong>Next.js + Tailwind + Vercel</strong> on every site. Every. Single. One. We&apos;ve built this stack 50+ times. We know its quirks cold. We have internal helper components, integration recipes, SEO templates ready to copy-paste. The marginal cost of building a new site on a familiar stack is a fraction of building on an unfamiliar one.
+                We use <strong>Next.js + Tailwind + Vercel</strong> on every site. Every. Single. One. We&apos;ve delivered 50+ projects, and every website among them was built on it. We know its quirks cold. We have internal helper components, integration recipes, SEO templates ready to copy-paste. The marginal cost of building a new site on a familiar stack is a fraction of building on an unfamiliar one.
               </p>
               <p>
                 Some agencies pride themselves on "we pick the right tech for the job". For under-₹5-lakh projects, this is usually marketing-speak for "we want to bill 2 extra weeks of figuring it out". The right tech for a marketing website in 2026 is Next.js. Period. Decisions made in advance ship faster than decisions made during.
@@ -234,6 +244,7 @@ export default function Post() {
                 Some projects shouldn&apos;t be rushed. We explicitly extend the timeline for:
               </p>
               <ul>
+                <li><strong>Standard e-commerce stores</strong> — catalogue, cart, Razorpay and UPI, GST invoicing (3–4 weeks, from ₹99,999).</li>
                 <li><strong>Custom e-commerce with multi-vendor logic</strong> (5–8 weeks).</li>
                 <li><strong>Marketplaces with two-sided flows</strong> (6–10 weeks).</li>
                 <li><strong>SaaS products with billing, accounts, dashboards</strong> (8–16 weeks).</li>

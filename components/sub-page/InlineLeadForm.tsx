@@ -70,12 +70,12 @@ const BUDGETS_US = [
 
 const inputStyle: React.CSSProperties = {
   width: '100%',
-  background: 'rgba(255,255,255,0.05)',
-  border: '1px solid rgba(255,255,255,0.12)',
-  borderRadius: 'var(--radius-pill)',
+  background: 'var(--v-chalk)',
+  border: '1px solid var(--v-hair)',
+  borderRadius: 8,
   padding: '12px 18px',
   height: 44,
-  color: '#fff',
+  color: 'var(--v-ink)',
   fontFamily: 'var(--font-text)',
   fontSize: 15,
   letterSpacing: '-0.01em',
@@ -100,7 +100,7 @@ function Lbl({ htmlFor, children }: { htmlFor?: string; children: React.ReactNod
       style={{
         display: 'block',
         fontSize: 11,
-        color: 'rgba(255,255,255,0.5)',
+        color: 'var(--v-meta)',
         letterSpacing: '0.08em',
         textTransform: 'uppercase',
         fontWeight: 600,
@@ -237,8 +237,8 @@ export function InlineLeadForm({
             width: 56,
             height: 56,
             borderRadius: '50%',
-            background: 'var(--color-primary-on-dark)',
-            color: '#000',
+            background: 'var(--v-ember)',
+            color: 'var(--v-ink)',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -264,14 +264,14 @@ export function InlineLeadForm({
             fontFamily: 'var(--font-display)',
             fontSize: 24,
             fontWeight: 600,
-            color: '#fff',
+            color: 'var(--v-ink)',
             margin: '0 0 8px',
           }}
         >
           Thanks {name}, we&apos;ve got it.
         </h3>
-        <p style={{ color: 'rgba(255,255,255,0.7)', margin: 0 }}>
-          We&apos;ll reply to <strong style={{ color: '#fff' }}>{email}</strong> —{' '}
+        <p style={{ color: 'var(--v-body)', margin: 0 }}>
+          We&apos;ll reply to <strong style={{ color: 'var(--v-ink)' }}>{email}</strong> —{' '}
           {isUS ? 'within one business day.' : 'usually within the hour.'}
         </p>
       </div>
@@ -340,11 +340,11 @@ export function InlineLeadForm({
             aria-label="Service type"
             style={selectStyle}
           >
-            <option value="" disabled style={{ background: '#1d1d1f' }}>
+            <option value="" disabled style={{ background: 'var(--v-paper)' }}>
               Select a service
             </option>
             {SERVICE_TYPES.map((s) => (
-              <option key={s} value={s} style={{ background: '#1d1d1f' }}>
+              <option key={s} value={s} style={{ background: 'var(--v-paper)' }}>
                 {s}
               </option>
             ))}
@@ -363,11 +363,11 @@ export function InlineLeadForm({
           aria-label="Budget range"
           style={selectStyle}
         >
-          <option value="" disabled style={{ background: '#1d1d1f' }}>
+          <option value="" disabled style={{ background: 'var(--v-paper)' }}>
             Select a range
           </option>
           {budgets.map((b) => (
-            <option key={b} value={b} style={{ background: '#1d1d1f' }}>
+            <option key={b} value={b} style={{ background: 'var(--v-paper)' }}>
               {b}
             </option>
           ))}
@@ -426,7 +426,7 @@ export function InlineLeadForm({
         {submitting ? 'Sending…' : submitLabel}
       </button>
 
-      <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 11, lineHeight: 1.5 }}>
+      <div style={{ color: 'var(--v-meta)', fontSize: 11, lineHeight: 1.5 }}>
         By submitting, you consent to receive updates from Verelios Labs about your enquiry. We
         don&apos;t spam, and we don&apos;t share your details.
       </div>

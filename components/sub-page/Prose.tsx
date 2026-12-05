@@ -6,7 +6,7 @@ export function Prose({ children }: { children: React.ReactNode }) {
         fontFamily: 'var(--font-text)',
         fontSize: 17,
         lineHeight: 1.65,
-        color: 'rgba(255,255,255,0.78)',
+        color: 'var(--v-body)',
         letterSpacing: '-0.005em',
       }}
     >

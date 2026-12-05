@@ -9,7 +9,7 @@ const SLUG = 'gst-billing-software-kanpur-traders';
 const URL_PATH = `/blog/${SLUG}`;
 const SITE = 'https://www.verelios.com';
 const PUBLISHED = '2026-09-07';
-const UPDATED = '2026-09-07';
+const UPDATED = '2026-12-05';
 
 export const metadata: Metadata = {
   // `absolute` bypasses the layout's '%s | Verelios Labs' template. With the
@@ -88,11 +88,14 @@ export default function Post() {
         <section className="tile" style={{ paddingTop: 24, paddingBottom: 64 }}>
           <div className="wrap" style={{ maxWidth: 760, margin: '0 auto' }}>
             <Prose>
-              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'rgba(255,255,255,0.55)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-09-07">7 September 2026</time></p>
+              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'var(--v-meta)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-09-07">7 September 2026</time> · Updated <time dateTime="2026-12-05">5 December 2026</time></p>
+              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'var(--v-meta)', margin: '0 0 24px' }}>What changed: added the e-invoicing rule changes that take effect on 1 January 2027, rechecked ready-made software prices, and put a short answer at the top.</p>
 
-              <p>
-                Most billing software demos are given in an air-conditioned room with a stable connection and one customer in the queue. That is not Hatia Bazar at eleven in the morning, and it is not a Moolganj wholesale counter on a Saturday. The features that impress in a demo and the features that matter at a real counter are almost entirely different lists.
-              </p>
+              <div className="key-answer">
+                <p>
+                  Most billing software demos are given in an air-conditioned room with a stable connection and one customer in the queue. That is not Hatia Bazar at eleven in the morning, and it is not a Moolganj wholesale counter on a Saturday. The features that impress in a demo and the features that matter at a real counter are almost entirely different lists. For a Kanpur trader, good GST billing software bills correctly in seconds, generates e-invoices and e-way bills itself, keeps stock live across godowns, and keeps billing when the internet drops. Most traders should buy a ready-made product such as Vyapar, Marg or Busy, at roughly ₹3,000–₹40,000 a year. Custom pays only when your units, rates or job-work fit no product: it starts at ₹99,999 once and takes 4–8 weeks, while multi-godown stock with batch and expiry, barcode, e-way bills and Tally sync typically costs ₹1,50,000–₹5,00,000. First, ask every vendor what happens when the internet goes.
+                </p>
+              </div>
               <p>
                 This is the second list.
               </p>
@@ -116,13 +119,16 @@ export default function Post() {
               <h2>What actually matters, in rough order</h2>
               <ul>
                 <li><strong>Billing speed.</strong> Keyboard-first, barcode-driven, no mouse. If a bill takes more than about fifteen seconds the staff will quietly go back to the bill book.</li>
-                <li><strong>Correct GST handling.</strong> Multiple slabs on one invoice, CGST/SGST versus IGST by state, HSN codes, credit notes. Getting this wrong is not a software inconvenience, it is a notice.</li>
+                <li><strong>Correct GST handling.</strong> Multiple slabs on one invoice, CGST/SGST versus IGST by state, HSN codes, credit notes. Getting this wrong is not a software inconvenience, it is a notice. Rates also move — the September 2025 rate rationalisation put most goods at 5% or 18%, with 40% for a select few — so the rate should sit against the HSN code in the item master, where one change updates every future bill.</li>
                 <li><strong>E-invoice and e-way bill.</strong> Generated from inside the software, not re-keyed into the portal. Re-keying is where errors and hours both go.</li>
                 <li><strong>Live stock across godowns.</strong> If the shop and the godown hold separate truths, you will oversell.</li>
                 <li><strong>Batch and expiry.</strong> Non-negotiable for pharma, food and chemicals. Ignorable for hardware.</li>
                 <li><strong>Party ledgers and outstanding.</strong> Most Kanpur trade runs on credit. Who owes what, and for how long, is the report the owner actually opens.</li>
                 <li><strong>Tally sync.</strong> Your CA works in Tally. Software that cannot hand over cleanly creates a second month-end job.</li>
               </ul>
+              <p>
+                <strong>The e-invoicing rules are getting stricter, not looser.</strong> E-invoicing applies once a business&apos;s aggregate turnover has crossed ₹5 crore in any financial year since 2017-18. Since 1 April 2025, a business with turnover of ₹10 crore or more must report each invoice, credit note and debit note to the e-invoice portal within 30 days of its date, or the portal will not issue the IRN — so the month-end batch upload no longer works. And from 1 January 2027, Notification No. 04/2026–Central Tax extends e-invoicing to purchases from unregistered suppliers on which you pay GST under reverse charge, and to imported services. If you are above ₹5 crore, ask any vendor how their software handles both before you buy.
+              </p>
 
               <h2>Ready-made or custom?</h2>
               <p>

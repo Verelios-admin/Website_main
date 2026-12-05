@@ -26,10 +26,10 @@ const DIRECTIONS_URL = 'https://www.google.com/maps/dir/?api=1&destination=26.45
 
 export function LocalMap({
   title = 'Verelios Labs office location — Govind Nagar, Kanpur',
-  tone = 'dark',
+  tone = 'light',
 }: {
   title?: string;
-  /** 'light' for the redesigned homepage (Phase 19); sub-pages stay 'dark' until Release 2. */
+  /** Everything is light since Release 2 (2026-12-05); 'dark' kept for any dark band. */
   tone?: 'dark' | 'light';
 }) {
   const [loaded, setLoaded] = useState(false);

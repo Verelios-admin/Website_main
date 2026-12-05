@@ -138,9 +138,9 @@ export default function ServicesHubPage() {
                     display: 'block',
                     padding: 22,
                     borderRadius: 'var(--radius-lg)',
-                    background: 'rgba(255,255,255,0.04)',
-                    border: '1px solid rgba(255,255,255,0.08)',
-                    color: '#fff',
+                    background: 'var(--v-chalk)',
+                    border: '1px solid var(--v-hair)',
+                    color: 'var(--v-ink)',
                     textDecoration: 'none',
                     transition: 'transform 220ms ease, border-color 220ms ease, background 220ms ease',
                   }}
@@ -148,10 +148,10 @@ export default function ServicesHubPage() {
                   <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 19, fontWeight: 600, letterSpacing: '-0.015em', margin: '0 0 8px' }}>
                     {s.title}
                   </h2>
-                  <p style={{ fontFamily: 'var(--font-text)', fontSize: 14.5, lineHeight: 1.55, color: 'rgba(255,255,255,0.66)', margin: 0 }}>
+                  <p style={{ fontFamily: 'var(--font-text)', fontSize: 14.5, lineHeight: 1.55, color: 'var(--v-body)', margin: 0 }}>
                     {s.desc}
                   </p>
-                  <div style={{ marginTop: 12, fontSize: 13, fontWeight: 500, color: '#2997ff' }}>Learn more →</div>
+                  <div style={{ marginTop: 12, fontSize: 13, fontWeight: 500, color: 'var(--v-ember-deep)' }}>Learn more →</div>
                 </Link>
               ))}
             </div>

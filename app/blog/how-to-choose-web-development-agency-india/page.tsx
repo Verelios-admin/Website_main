@@ -12,7 +12,7 @@ const PUBLISHED = '2026-05-26';
 // Bump whenever the substance changes; leave PUBLISHED alone. Content under
 // three months old is materially more likely to be cited, so a stale dateModified
 // on a still-accurate guide costs visibility for no reason.
-const UPDATED = '2026-08-30';
+const UPDATED = '2026-12-05';
 
 export const metadata: Metadata = {
   title: 'How to Choose a Web Development Agency',
@@ -88,16 +88,22 @@ export default function Post() {
         <section className="tile" style={{ paddingTop: 24, paddingBottom: 64 }}>
           <div className="wrap" style={{ maxWidth: 760, margin: '0 auto' }}>
             <Prose>
-              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'rgba(255,255,255,0.55)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-05-26">26 May 2026</time> · Updated <time dateTime="2026-08-30">30 August 2026</time></p>
-              <p>
-                There are hundreds of agencies in India that will build you a website. Picking the wrong one costs you 2–6 months of delay and 1.5–3× the price you actually should have paid — so it helps to know <a href="/blog/custom-website-development-cost-india-2026">what custom website development actually costs in India</a> before you start comparing quotes. Here are the questions that separate the ones who&apos;ll ship from the ones who won&apos;t.
-              </p>
+              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'var(--v-meta)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-05-26">26 May 2026</time> · Updated <time dateTime="2026-12-05">5 December 2026</time></p>
+              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'var(--v-meta)', margin: '0 0 24px' }}>What changed in this update: a short answer at the top, Core Web Vitals targets to test a portfolio against, an AI-search question for the SEO step, and our own support periods as a benchmark.</p>
+              <div className="key-answer">
+                <p>
+                  There are hundreds of agencies in India that will build you a website. Picking the wrong one costs you 2–6 months of delay and 1.5–3× the price you actually should have paid — so it helps to know <a href="/blog/custom-website-development-cost-india-2026">what custom website development actually costs in India</a> before you start comparing quotes. Here are the questions that separate the ones who&apos;ll ship from the ones who won&apos;t. In short, choose the agency that puts five things in writing before you pay: a fixed quote against a scope listing every page and integration, milestone payments such as 30% / 30% / 40% rather than 100% upfront, a delivery date, a clause transferring the code to you, and a free post-launch support window of 7–30 days. Check that its portfolio sites are live and score 90+ on PageSpeed, and that a past client will take your call. For comparison, Verelios Labs builds a 5-page site from <strong>₹49,999</strong> in 7–14 days, after a free mockup within 48 hours.
+                </p>
+              </div>
 
               <h2>The 10 questions to ask before signing</h2>
 
               <h3>1. Can I see the actual code from past projects?</h3>
               <p>
                 Not screenshots — the live site. Open it in Chrome DevTools, look at the Network tab. A well-built site loads under 2 seconds, has fewer than 30 requests on first load, and a PageSpeed score above 90. A "we built this" claim with a site that loads in 8 seconds is a red flag.
+              </p>
+              <p>
+                The PageSpeed score is a lab test. If the site gets enough visitors, PageSpeed Insights also shows how it performs for real users, and that matters more: Google rates a page&apos;s Core Web Vitals as good when Largest Contentful Paint is 2.5 seconds or less, Interaction to Next Paint is 200 milliseconds or less and Cumulative Layout Shift is 0.1 or less.
               </p>
 
               <h3>2. What&apos;s the payment schedule?</h3>
@@ -134,10 +140,16 @@ export default function Post() {
               <p>
                 The right answer includes: semantic HTML, server-rendered pages (or proper static export), meta tags + OpenGraph, structured data / JSON-LD, XML sitemap, robots.txt, Google Search Console setup. The wrong answer is "we&apos;ll add SEO at the end as an extra" — at that stage it&apos;s too late for the architectural decisions that matter.
               </p>
+              <p>
+                One question to add in 2026: will AI assistants such as ChatGPT, Gemini and Copilot be able to read and quote the site? A good answer covers a robots.txt that does not block their search crawlers, the main content in the page&apos;s HTML rather than loaded later by scripts, and key pages that open with a plain answer to the question a customer is asking.
+              </p>
 
               <h3>9. What happens after launch?</h3>
               <p>
                 Look for: <strong>included post-launch support window</strong> (7–30 days) followed by an optional monthly maintenance plan. Pay attention to whether they&apos;ll respond on WhatsApp / Slack in &lt;24h or whether you need to submit support tickets.
+              </p>
+              <p>
+                For reference, we include 7 days of free support on websites, online stores and mobile apps, and 30 days on ERP, CRM and other custom software, followed by optional monthly maintenance — website hosting and maintenance starts at ₹3,000 a month.
               </p>
 
               <h3>10. Can I talk to one of your past clients?</h3>

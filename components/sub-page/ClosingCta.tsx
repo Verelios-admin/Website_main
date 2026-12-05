@@ -77,8 +77,8 @@ export function ClosingCta({
         id="enquire"
         style={{
           background:
-            'radial-gradient(60% 100% at 50% 0%, rgba(41,151,255,0.18) 0%, transparent 70%), linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02))',
-          border: '1px solid rgba(255,255,255,0.1)',
+            'radial-gradient(60% 100% at 50% 0%, rgba(249, 214, 194, 0.6) 0%, transparent 70%), radial-gradient(40% 60% at 100% 100%, rgba(229, 228, 246, 0.8) 0%, transparent 70%), var(--v-chalk)',
+          border: '1px solid var(--v-hair)',
           borderRadius: 'var(--radius-lg)',
           padding: '56px 32px',
           textAlign: 'center',
@@ -87,10 +87,10 @@ export function ClosingCta({
           scrollMarginTop: 90,
         }}
       >
-        <h2 className="display-section" style={{ color: '#fff' }}>
+        <h2 className="v3-h2">
           {heading}
         </h2>
-        <p className="lead lead-on-dark" style={{ marginTop: 18, color: 'rgba(255,255,255,0.7)' }}>
+        <p className="v3-lead" style={{ marginTop: 18, color: 'var(--v-body)' }}>
           {body}
         </p>
 
@@ -121,7 +121,7 @@ export function ClosingCta({
                 {secondaryLabel}
               </a>
             ) : (
-              <Link href={secondaryHref} className="btn-pill-ghost on-dark press">
+              <Link href={secondaryHref} className="v3-btn-ghost press">
                 {secondaryLabel}
               </Link>
             )}
@@ -151,11 +151,11 @@ export function ClosingCta({
               >
                 WhatsApp {US_WHATSAPP_DISPLAY}
               </a>
-              <a href={US_PHONE_HREF} className="btn-pill-ghost on-dark press" style={{ fontWeight: 600 }}>
+              <a href={US_PHONE_HREF} className="v3-btn-ghost press" style={{ fontWeight: 600 }}>
                 Call {US_PHONE_DISPLAY}
               </a>
             </div>
-            <p style={{ marginTop: 14, fontSize: 14, lineHeight: 1.55, color: 'rgba(255,255,255,0.55)' }}>
+            <p style={{ marginTop: 14, fontSize: 14, lineHeight: 1.55, color: 'var(--v-meta)' }}>
               Email and WhatsApp get a reply within one business day. Calls {US_HOURS}.
             </p>
 
@@ -164,10 +164,10 @@ export function ClosingCta({
                 maxWidth: 620,
                 margin: '30px auto 0',
                 paddingTop: 26,
-                borderTop: '1px solid rgba(255,255,255,0.08)',
+                borderTop: '1px solid var(--v-hair)',
               }}
             >
-              <p style={{ margin: '0 0 18px', fontSize: 15, color: 'rgba(255,255,255,0.7)' }}>
+              <p style={{ margin: '0 0 18px', fontSize: 15, color: 'var(--v-body)' }}>
                 Or leave your details and Sahil will email you.
               </p>
               <InlineLeadForm
@@ -192,7 +192,7 @@ export function ClosingCta({
               style={{
                 marginTop: 26,
                 paddingTop: 22,
-                borderTop: '1px solid rgba(255,255,255,0.08)',
+                borderTop: '1px solid var(--v-hair)',
                 display: 'flex',
                 gap: 10,
                 flexWrap: 'wrap',
@@ -200,7 +200,7 @@ export function ClosingCta({
                 alignItems: 'center',
               }}
             >
-              <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: 14 }}>
+              <span style={{ color: 'var(--v-meta)', fontSize: 14 }}>
                 Prefer to talk first?
               </span>
               <a
@@ -215,7 +215,7 @@ export function ClosingCta({
               </a>
               <a
                 href="tel:+918299522798"
-                className="btn-pill-ghost on-dark press"
+                className="v3-btn-ghost press"
                 style={{ fontWeight: 600 }}
               >
                 Call +91 82995 22798

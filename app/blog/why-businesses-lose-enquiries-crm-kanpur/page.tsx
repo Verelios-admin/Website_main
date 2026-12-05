@@ -9,7 +9,7 @@ const SLUG = 'why-businesses-lose-enquiries-crm-kanpur';
 const URL_PATH = `/blog/${SLUG}`;
 const SITE = 'https://www.verelios.com';
 const PUBLISHED = '2026-09-07';
-const UPDATED = '2026-09-07';
+const UPDATED = '2026-12-05';
 
 export const metadata: Metadata = {
   // `absolute` bypasses the layout's '%s | Verelios Labs' template. With the
@@ -88,14 +88,14 @@ export default function Post() {
         <section className="tile" style={{ paddingTop: 24, paddingBottom: 64 }}>
           <div className="wrap" style={{ maxWidth: 760, margin: '0 auto' }}>
             <Prose>
-              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'rgba(255,255,255,0.55)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-09-07">7 September 2026</time></p>
+              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'var(--v-meta)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-09-07">7 September 2026</time> · Updated <time dateTime="2026-12-05">5 December 2026</time></p>
+              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'var(--v-meta)', margin: '0 0 24px' }}>What changed: matched the full custom CRM price to our current rate card, rechecked Zoho&apos;s India prices, added what WhatsApp&apos;s October 2026 pricing change means for a CRM, and put a short answer at the top.</p>
 
-              <p>
-                Ask an owner why a deal was lost and you will usually hear &ldquo;the rate was too high&rdquo;. Ask the customer and you will often hear something else entirely: nobody called back.
-              </p>
-              <p>
-                That gap is the most under-priced problem in a lot of Indian businesses. Marketing spend goes up, more enquiries arrive, and the same proportion quietly evaporates — because the system holding them is a diary, three WhatsApp threads and one salesperson&apos;s memory.
-              </p>
+              <div className="key-answer">
+                <p>
+                  Ask an owner why a deal was lost and you will usually hear &ldquo;the rate was too high&rdquo;. Ask the customer and you will often hear something else entirely: nobody called back. That gap is the most under-priced problem in a lot of Indian businesses. Marketing spend goes up, more enquiries arrive, and the same proportion quietly evaporates — because the system holding them is a diary, three WhatsApp threads and one salesperson&apos;s memory. A CRM fixes the forgetting: every enquiry gets an owner and a dated next step, and the reminder arrives on its own. For a Kanpur business with a standard sales process, a ready-made CRM such as Zoho, at ₹800–₹3,000 per user per month, is the right start. A custom CRM starts at ₹99,999, a one-time build of 4–8 weeks; with WhatsApp Business API, call logging, field sales and ERP integration it typically costs ₹1,50,000–₹4,00,000. Before buying either, test the habit free: one shared sheet, one month.
+                </p>
+              </div>
 
               <h2>The four places enquiries actually leak</h2>
               <ul>
@@ -142,6 +142,9 @@ export default function Post() {
               <p>
                 What working WhatsApp integration means in practice: messages from a lead appear against that lead&apos;s record rather than in a personal chat; replies can go out from the system; the number belongs to the business, not to whoever happens to hold the phone. That last point saves more relationships than any feature on a comparison chart.
               </p>
+              <p>
+                Budget for the messages as well as the software. Meta bills WhatsApp Business API messages separately from any CRM, and has charged per delivered message rather than per conversation since 1 July 2025. A message the business starts — a follow-up or a reminder sent outside the 24-hour window after the customer&apos;s last message — must be an approved template, and templates are charged by category. Since 1 October 2026, even free-form replies inside that 24-hour window are free only for the first 1,000 a month on each business number. Ask any vendor for a monthly message estimate alongside the build quote.
+              </p>
 
               <h2>Ready-made or custom?</h2>
               <p>
@@ -177,7 +180,7 @@ export default function Post() {
                     </tr>
                     <tr>
                       <td>Custom CRM, full</td>
-                      <td className="price">around ₹1,50,000+</td>
+                      <td className="price">₹1,50,000 – ₹4,00,000 once</td>
                       <td>WhatsApp API, call logging, field sales, ERP integration</td>
                     </tr>
                   </tbody>
@@ -185,6 +188,9 @@ export default function Post() {
               </div>
               <p>
                 At ten users on a ₹1,500 plan you are spending ₹1,80,000 a year, every year. That is the number worth comparing against a build, not the monthly figure.
+              </p>
+              <p>
+                Two notes on those figures. The ready-made range matches Zoho CRM&apos;s published India prices as of December 2026 — ₹800 a user a month for Standard billed annually, up to ₹3,000 for Enterprise billed monthly — and taxes are charged on top. A custom build takes 4–8 weeks, is paid in milestones of 30% / 30% / 40%, comes with 30 days of free support after launch, and you own the code.
               </p>
 
               <h2>The cheapest fix, if you are not ready to buy anything</h2>

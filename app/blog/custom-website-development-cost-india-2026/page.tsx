@@ -14,7 +14,9 @@ const PUBLISHED = '2026-05-26';
 // dateModified, so the post claimed it had not changed since May — on a pricing
 // guide, where recency is the whole value proposition, that undersells it.
 // Bump this whenever the numbers or the argument change; leave PUBLISHED alone.
-const UPDATED = '2026-08-30';
+// 2026-12-05: answer block added, Verelios prices aligned with public/llms.txt,
+// Vercel Hobby hosting advice corrected, budget rule-of-thumb maths fixed.
+const UPDATED = '2026-12-05';
 
 export const metadata: Metadata = {
   title: 'Website Development Cost in India (2026)',
@@ -90,10 +92,13 @@ export default function Post() {
         <section className="tile" style={{ paddingTop: 24, paddingBottom: 64 }}>
           <div className="wrap" style={{ maxWidth: 760, margin: '0 auto' }}>
             <Prose>
-              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'rgba(255,255,255,0.55)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-05-26">26 May 2026</time> · Updated <time dateTime="2026-08-30">30 August 2026</time></p>
-              <p>
-                The honest short answer: a <strong>custom website in India in 2026 costs between ₹15,000 and ₹5,00,000+</strong>, depending on what&apos;s on the page and what&apos;s behind it. The longer answer — which is what most founders actually need — is below.
-              </p>
+              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'var(--v-meta)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-05-26">26 May 2026</time> · Updated <time dateTime="2026-12-05">5 December 2026</time></p>
+              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'var(--v-meta)', margin: '0 0 24px' }}>What changed in this update: our own prices and timelines now match our current rate card, the hosting advice is corrected (Vercel&apos;s free plan is for non-commercial use only), and the budgeting example&apos;s maths is fixed.</p>
+              <div className="key-answer">
+                <p>
+                  The honest short answer: a <strong>custom website in India in 2026 costs between ₹15,000 and ₹5,00,000+</strong>, depending on what&apos;s on the page and what&apos;s behind it. A simple business website typically costs ₹15,000–₹50,000, an e-commerce store ₹50,000–₹2,00,000, and a custom web app or SaaS product ₹1,50,000–₹6,00,000 or more. After launch, budget ₹800–₹1,500 a year for the domain and ₹3,000–₹15,000 a month for maintenance. At Verelios Labs, a software company in Kanpur, a 5-page custom-coded business website starts at <strong>₹49,999</strong> and goes live in 7–14 days; websites with custom features, e-commerce or a CMS typically cost ₹1,00,000–₹3,00,000, and an online store starts at ₹99,999 and takes 3–4 weeks. Every quote is fixed before work starts and paid in milestones of 30%, 30% and 40%; a free mockup comes first, within 48 hours, and you own the code. The longer answer — which is what most founders actually need — is below.
+                </p>
+              </div>
 
               <p><strong>The ranges, by project type (2026 prices):</strong></p>
               <div className="table-wrap">
@@ -140,7 +145,7 @@ export default function Post() {
                 <li><strong>Frontend development</strong> — the visible part. About 35–45% of total.</li>
                 <li><strong>Backend &amp; integrations</strong> — forms, payments, admin panel, third-party APIs. About 20–30% if needed, ₹0 if you don&apos;t.</li>
                 <li><strong>Content &amp; SEO setup</strong> — about 5–10%. Often skipped by cheap agencies — and it&apos;s exactly why their sites don&apos;t rank.</li>
-                <li><strong>Hosting + domain</strong> — typically ₹0–₹5,000/year on Vercel hobby tier or Hostinger / Cloudflare.</li>
+                <li><strong>Hosting + domain</strong> — typically ₹0–₹5,000/year on Hostinger or Cloudflare. Vercel&apos;s free Hobby plan is not an option for a business site: its terms limit Hobby to personal or non-commercial use, so a business on Vercel needs the Pro plan, at US$20 per developer seat per month.</li>
               </ol>
 
               <h2>Why the same brief costs ₹15k from one agency and ₹3 lakh from another</h2>
@@ -232,13 +237,13 @@ export default function Post() {
 
               <h2>What we charge (and why)</h2>
               <p>
-                At Verelios Labs, our base website tier starts at <strong>₹49,999</strong> for a 5-page custom-coded site. That isn&apos;t a template you could buy for ₹10,000 — it&apos;s a hand-built, conversion-focused site that ships in 7–14 days, is engineered to load fast and rank, and is yours to own outright. We have built 50+ projects on the same stack (Next.js, Tailwind, Vercel), so we move fast without cutting corners.
+                At Verelios Labs, our base website tier starts at <strong>₹49,999</strong> for a 5-page custom-coded site. That isn&apos;t a template you could buy for ₹10,000 — it&apos;s a hand-built, conversion-focused site that ships in 7–14 days, is engineered to load fast and rank, and is yours to own outright. We have delivered 50+ projects, and we build our websites on one stack (Next.js, Tailwind, Vercel), so we move fast without cutting corners.
               </p>
               <p>
                 We price on the outcome and the speed, not on hours — and we don&apos;t compete on being the cheapest. If a quote sounds too good to be true, it usually means a templated build, surprise add-ons later, or code you never actually own.
               </p>
               <p>
-                For bigger projects (e-commerce, real estate, custom platforms) we charge between <strong>₹1,00,000 and ₹3,00,000+</strong> with a fixed quote up-front and milestone payments. See <a href="/services/website-development">our website development page</a> for the full breakdown, or <a href="#enquire">request a quote</a> directly.
+                Websites with custom features, e-commerce or a CMS typically land between <strong>₹1,00,000 and ₹3,00,000</strong>; a standard online store starts at <strong>₹99,999</strong> and takes 3–4 weeks. Every project gets a fixed quote up-front and milestone payments of 30% to start, 30% at mid-delivery and 40% at launch. After launch, websites and stores get 7 days of free support, then optional hosting and maintenance from ₹3,000 a month. See <a href="/services/website-development">our website development page</a> for the full breakdown, or <a href="#enquire">request a quote</a> directly.
               </p>
 
               <h2>How to spot agencies that will overcharge you</h2>
@@ -249,7 +254,7 @@ export default function Post() {
                 <li><strong>They refuse to give a fixed quote.</strong> "Time and materials" is fine for very large projects, but on websites under ₹3 lakh it usually means the price will inflate.</li>
                 <li><strong>They quote in hours, not deliverables.</strong> You don&apos;t want to pay for hours — you want to pay for a website.</li>
                 <li><strong>They bill a discovery fee before showing any work.</strong> For a website, a reputable agency will give you a free 15-minute scoping call and a free mockup.</li>
-                <li><strong>They don&apos;t commit to a delivery date.</strong> Vague timelines = projects that drag for months. Ask any agency to walk you through their actual schedule — here is <a href="/blog/how-we-ship-websites-in-3-weeks">how we ship a website in three weeks</a>, week by week, so you can hold ours to it.</li>
+                <li><strong>They don&apos;t commit to a delivery date.</strong> Vague timelines = projects that drag for months. Ask any agency to walk you through their actual schedule — here is <a href="/blog/how-we-ship-websites-in-3-weeks">how we ship a website in three weeks</a>, day by day, so you can hold ours to it.</li>
                 <li><strong>They don&apos;t let you own the code.</strong> If the contract doesn&apos;t explicitly transfer IP to you, walk away.</li>
               </ul>
 
@@ -262,7 +267,7 @@ export default function Post() {
 
               <h2>So, what should you actually budget?</h2>
               <p>
-                A useful rule of thumb: <strong>your website budget should be roughly 5% of your annual marketing budget</strong>. If you spend ₹10 lakh/year on Google + Meta ads, ₹50k on the site that ad traffic lands on is a no-brainer. If you spend ₹1 lakh/year on ads, ₹15–30k is the right tier.
+                A useful rule of thumb: <strong>your website budget should be roughly 5% of your annual marketing budget</strong>. If you spend ₹10 lakh/year on Google + Meta ads, ₹50k on the site that ad traffic lands on is a no-brainer. If you spend ₹1 lakh/year on ads, 5% is only ₹5,000 — too little for a site worth sending paid traffic to — so treat the ₹15–30k entry tier as your floor.
               </p>
               <p>
                 And remember: the website is a one-time cost, but it stays up for years. Most clients don&apos;t need a new website until 3–5 years later, when their brand has evolved.

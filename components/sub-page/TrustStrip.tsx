@@ -33,8 +33,8 @@ export function TrustStrip() {
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
             gap: 20,
-            background: 'rgba(255,255,255,0.04)',
-            border: '1px solid rgba(255,255,255,0.1)',
+            background: 'var(--v-chalk)',
+            border: '1px solid var(--v-hair)',
             borderRadius: 'var(--radius-lg)',
             padding: '26px 26px',
           }}
@@ -46,14 +46,14 @@ export function TrustStrip() {
                   fontSize: 12,
                   textTransform: 'uppercase',
                   letterSpacing: '0.06em',
-                  color: 'rgba(255,255,255,0.5)',
+                  color: 'var(--v-meta)',
                   fontWeight: 600,
                   marginBottom: 8,
                 }}
               >
                 {it.label}
               </div>
-              <div style={{ fontSize: 15, lineHeight: 1.6, color: 'rgba(255,255,255,0.82)' }}>
+              <div style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--v-body)' }}>
                 {it.value}
               </div>
               {it.href ? (
@@ -67,7 +67,7 @@ export function TrustStrip() {
                         display: 'inline-flex',
                         alignItems: 'center',
                         minHeight: 44,
-                        color: '#2997ff',
+                        color: 'var(--v-ember-deep)',
                         textDecoration: 'none',
                         fontSize: 14,
                       }}
@@ -81,7 +81,7 @@ export function TrustStrip() {
                         display: 'inline-flex',
                         alignItems: 'center',
                         minHeight: 44,
-                        color: '#2997ff',
+                        color: 'var(--v-ember-deep)',
                         textDecoration: 'none',
                         fontSize: 14,
                       }}

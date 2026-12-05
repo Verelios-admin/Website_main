@@ -3725,3 +3725,32 @@ html { --tcb-h: 0px !important; }
 .v3-hero > .v3-wrap, .v3-hero > .v3-globe-panel { position: relative; z-index: 1; }
 .v3-dots.v3-dotfield-on { background-image: none; }
 
+/* =============================================================
+   Release 2 (Phase 20.3, 2026-12-05): sub-pages on the light design.
+   `.v3-sub` is on SubPageLayout's <main>. The old .prose-on-dark class names
+   stay in the markup; these rules repaint them.
+   ============================================================= */
+.v3-sub .v3-subhero .v3-label { display: block; }
+.v3-sub .v3-subhero nav[aria-label='Breadcrumb'] { display: flex !important; }
+.v3-sub .prose-on-dark { color: var(--v-body); }
+.v3-sub .prose-on-dark h2 { color: var(--v-ink); font-weight: 450; letter-spacing: -0.03em; font-size: clamp(27px, 3.2vw, 38px); }
+.v3-sub .prose-on-dark h3 { color: var(--v-ink); font-weight: 500; }
+.v3-sub .prose-on-dark li::marker { color: var(--v-ember); }
+.v3-sub .prose-on-dark strong { color: var(--v-ink); }
+.v3-sub .prose-on-dark a { color: var(--v-ember-deep); }
+.v3-sub .prose-on-dark a:hover { color: var(--v-ember-press); }
+.v3-sub .prose-on-dark blockquote { border-left-color: var(--v-ember); color: var(--v-ink); }
+.v3-sub .prose-on-dark hr { border-top-color: var(--v-hair); }
+.v3-sub .prose-on-dark thead th { color: var(--v-meta); font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.05em; border-bottom-color: var(--v-hair-strong); }
+.v3-sub .prose-on-dark tbody td { color: var(--v-body); border-bottom-color: var(--v-hair); }
+.v3-sub .prose-on-dark tbody td:first-child, .v3-sub .prose-on-dark td.price { color: var(--v-ink); }
+.v3-sub .prose-on-dark code { background: var(--v-sand); color: var(--v-ink); font-family: var(--font-mono); }
+.v3-sub .prose-on-dark .callout { background: var(--v-chalk); border-color: var(--v-hair); }
+.v3-sub .prose-on-dark .key-answer {
+  background: var(--v-chalk);
+  border: 1px solid var(--v-hair);
+  border-left: 2px solid var(--v-ember);
+}
+.v3-sub .prose-on-dark .key-answer > p { color: var(--v-ink); }
+.v3-sub .prose-on-dark .key-answer strong { color: var(--v-ink); }
+

@@ -4,12 +4,16 @@ import { SubPageLayout } from '@/components/sub-page/SubPageLayout';
 import { PageHero } from '@/components/sub-page/PageHero';
 import { Prose } from '@/components/sub-page/Prose';
 import { ClosingCta } from '@/components/sub-page/ClosingCta';
-import { AUTHOR_REF } from '@/lib/schema';
+import { AUTHOR_REF, GBP_RATING, GBP_REVIEW_COUNT } from '@/lib/schema';
 
 const SLUG = 'best-website-development-companies-kanpur-2026';
 const URL_PATH = `/blog/${SLUG}`;
 const SITE = 'https://www.verelios.com';
 const PUBLISHED = '2026-07-17';
+// Bump whenever the substance changes; leave PUBLISHED alone. 2026-12-05: every
+// listed firm re-checked on its live website, entries corrected to what the
+// sites now say, and an opening key-answer added.
+const UPDATED = '2026-12-05';
 
 export const metadata: Metadata = {
   title: 'Best Website Development Companies in Kanpur',
@@ -26,7 +30,7 @@ export const metadata: Metadata = {
     siteName: 'Verelios Labs',
     images: [{ url: '/logo.webp', width: 1200, height: 630, alt: 'Verelios Labs — Best Website Development Companies in Kanpur' }],
     publishedTime: `${PUBLISHED}T00:00:00+05:30`,
-    modifiedTime: `${PUBLISHED}T00:00:00+05:30`,
+    modifiedTime: `${UPDATED}T00:00:00+05:30`,
   },
 };
 
@@ -38,7 +42,7 @@ const articleJsonLd = {
   description:
     'An honest roundup of the best website development companies in Kanpur in 2026 and how to choose the right one for your business.',
   datePublished: `${PUBLISHED}T00:00:00+05:30`,
-  dateModified: `${PUBLISHED}T00:00:00+05:30`,
+  dateModified: `${UPDATED}T00:00:00+05:30`,
   inLanguage: 'en-IN',
   isAccessibleForFree: true,
   articleSection: 'Website Development',
@@ -80,10 +84,13 @@ export default function Post() {
         <section className="tile" style={{ paddingTop: 24, paddingBottom: 64 }}>
           <div className="wrap" style={{ maxWidth: 760, margin: '0 auto' }}>
             <Prose>
-              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'rgba(255,255,255,0.55)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-07-17">17 July 2026</time></p>
-              <p>
-                Kanpur has a healthy crop of website development companies in 2026 — from decade-old IT firms to newer, engineering-first studios. This roundup covers the ones we think are genuinely worth talking to, what each is known for, and the questions that separate a good partner from a cheap one.
-              </p>
+              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'var(--v-meta)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-07-17">17 July 2026</time> · Updated <time dateTime="2026-12-05">5 December 2026</time></p>
+              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'var(--v-meta)', margin: '0 0 8px' }}>Updated 5 December 2026: every company re-checked on its live website; the SigmaIT, Vyapar Infotech and Riveyra entries corrected to what their sites now say, and our own prices, timelines and support period added.</p>
+              <div className="key-answer">
+                <p>
+                  Kanpur has a healthy crop of website development companies in 2026 — from decade-old IT firms to newer, engineering-first studios. This roundup covers the ones we think are genuinely worth talking to, what each is known for, and the questions that separate a good partner from a cheap one. In short, look for an office in Kanpur you can visit, a mockup before you pay, a fixed quote against a written scope, milestone payments, and a contract that says you own the code, domain and hosting. As a price benchmark, Verelios Labs in Govind Nagar builds a simple 5-page business website from ₹49,999 in 7–14 days; most websites take 7–21 days, and sites with custom features typically cost ₹1,00,000–₹3,00,000. Verelios gives a free mockup within 48 hours, payments of 30/30/40, 7 days of free post-launch support and full code ownership, and is rated {GBP_RATING} from {GBP_REVIEW_COUNT} Google reviews. We publish this page, so compare every firm below yourself.
+                </p>
+              </div>
               <h2>How this list was put together</h2>
               <div className="callout">
                 <p>
@@ -93,7 +100,8 @@ export default function Post() {
                 <p>
                   <strong>How the other companies here were researched:</strong> everything we say
                   about a firm other than ourselves comes from that company&apos;s own public
-                  website and public listings, read in July 2026. We have not worked with them, we
+                  website and public listings, first read in July 2026 and re-checked on each
+                  firm&apos;s live website in December 2026. We have not worked with them, we
                   have not audited their code, and we do not invent review counts, prices or
                   project details for them. Where we do not know something, the entry says less
                   rather than guessing. Company details change, so verify anything that matters to
@@ -137,23 +145,23 @@ export default function Post() {
                     </tr>
                     <tr>
                       <td>Riveyra Infotech</td>
-                      <td>An established Kanpur IT company with a large team, offering website and software development alongside digital marketing, SEO and UI/UX</td>
+                      <td>An established Kanpur IT company (founded 2016, 100+ team, per its site) offering website, app, UI/UX and ERP work alongside digital marketing and SEO; its homepage currently leads with AI</td>
                       <td>Web development bundled with ongoing marketing services under one roof</td>
                     </tr>
                     <tr>
                       <td>SigmaIT Software Designers</td>
-                      <td>A long-running Kanpur web development and design firm, with an emphasis on customer and technical support</td>
-                      <td>A broad service menu from a well-known local name</td>
+                      <td>A long-running web and software firm headquartered in Lucknow, serving Kanpur through a city service page; no Kanpur office listed on its site</td>
+                      <td>A broad service menu, if you don&apos;t need to meet the team locally</td>
                     </tr>
                     <tr>
                       <td>Panacia Softwares</td>
-                      <td>One of Kanpur&apos;s older IT service providers, focused on affordable website, software and CMS builds</td>
+                      <td>One of Kanpur&apos;s older IT service providers (Swaroop Nagar), focused on affordable website, software and CMS builds</td>
                       <td>A straightforward brochure or CMS site on a tighter budget</td>
                     </tr>
                     <tr>
                       <td>Vyapar Infotech</td>
-                      <td>A Kanpur web development company with a PHP and back-end development focus</td>
-                      <td>A PHP-based website or web application maintained locally</td>
+                      <td>A Delhi-registered web design, PHP development and digital marketing company that serves Kanpur through a city service page; no Kanpur office listed</td>
+                      <td>A PHP-based website, if a team outside Kanpur suits you</td>
                     </tr>
                   </tbody>
                 </table>
@@ -161,27 +169,27 @@ export default function Post() {
 
               <h3>Verelios Labs</h3>
               <p>
-                Measured against the criteria above: on <strong>local presence</strong>, a real office in <strong>Govind Nagar, Kanpur</strong> you can visit; on <strong>tech stack</strong>, fast, SEO-ready websites on a modern React and Next.js foundation; on <strong>delivery model</strong>, a <strong>free 48-hour mockup</strong> before you pay and milestone-based payments (30/30/40); on <strong>code ownership</strong>, a firm rule that you own your code and hosting outright with no lock-in; on <strong>pricing</strong>, a fixed quote against an agreed scope; and on <strong>support</strong>, a local team you can reach and sit with. Sites ship in 7–21 days with on-page SEO built in. That is the basis for our inclusion — judge it against the firms below. See the <Link href="/locations/kanpur/website-development">website development in Kanpur</Link> page for details.
+                Measured against the criteria above: on <strong>local presence</strong>, a real office in <strong>Govind Nagar, Kanpur</strong> you can visit; on <strong>tech stack</strong>, fast, SEO-ready websites on a modern React and Next.js foundation; on <strong>delivery model</strong>, a <strong>free 48-hour mockup</strong> before you pay and milestone-based payments (30/30/40); on <strong>code ownership</strong>, a firm rule that you own your code and hosting outright with no lock-in; on <strong>pricing</strong>, a fixed quote against an agreed scope, with a simple 5-page business website from ₹49,999 and custom-feature sites typically ₹1,00,000–₹3,00,000; and on <strong>support</strong>, 7 days of free support after launch, then optional maintenance from ₹3,000 a month, from a local team you can reach and sit with. A simple site ships in 7–14 days and most websites in 7–21 days, with on-page SEO built in. That is the basis for our inclusion — judge it against the firms below. See the <Link href="/locations/kanpur/website-development">website development in Kanpur</Link> page for details.
               </p>
 
               <h3>Riveyra Infotech</h3>
               <p>
-                An established Kanpur IT company with a large team, Riveyra offers website and software development alongside digital marketing, SEO and UI/UX. A solid option for businesses that want web development bundled with ongoing marketing services under one roof.
+                An established Kanpur IT company with a large team — its site says it was founded in Kanpur in 2016, lists 100+ team members and gives an office in the STPI building at Lakhanpur. Riveyra offers website development, mobile apps, UI/UX design and ERP alongside digital marketing and SEO, and its homepage currently leads with AI solutions and automation. A solid option for businesses that want web development bundled with ongoing marketing services under one roof.
               </p>
 
               <h3>SigmaIT Software Designers</h3>
               <p>
-                A long-running Kanpur web development and design firm offering website design, app development, digital marketing and graphic design, with an emphasis on customer and technical support. Worth a look if you want a broad service menu from a well-known local name.
+                A long-running web and software firm — its site cites more than 14 years of work — offering website design, app development, digital marketing and packaged business software, with an emphasis on customer and technical support. When we re-checked in December 2026, its contact page listed a single head office in Gomti Nagar, Lucknow; Kanpur appears as one of several cities it serves through a city service page, and we found no Kanpur office on its site. Worth a look if you want a broad service menu and don&apos;t need to meet the team locally.
               </p>
 
               <h3>Panacia Softwares</h3>
               <p>
-                One of Kanpur&apos;s older IT service providers, Panacia focuses on affordable website development, software development and CMS builds. A reasonable fit for businesses on a tighter budget wanting a straightforward brochure or CMS site.
+                One of Kanpur&apos;s older IT service providers — its site gives an office in Swaroop Nagar, and its IndiaMART listing shows 15 years in business. Panacia focuses on affordable website development, software development and CMS builds, along with e-commerce and web portals. A reasonable fit for businesses on a tighter budget wanting a straightforward brochure or CMS site.
               </p>
 
               <h3>Vyapar Infotech</h3>
               <p>
-                A Kanpur web development company with a PHP and back-end development focus, suited to businesses that specifically want a PHP-based website or web application maintained locally.
+                A web design and development company with PHP, custom and CMS web development on its service menu, alongside a long list of digital-marketing services. It publishes a Kanpur service page, but when we re-checked in December 2026 its contact page gave a registered address in Delhi and a branch in Dubai, with no Kanpur office, and its homepage presents it mainly as an SEO and digital marketing agency. Suited to businesses that specifically want a PHP-based website and are comfortable working with a team outside Kanpur.
               </p>
 
               <h2>How to choose a website company in Kanpur</h2>

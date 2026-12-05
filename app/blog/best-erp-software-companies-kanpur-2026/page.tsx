@@ -4,12 +4,16 @@ import { SubPageLayout } from '@/components/sub-page/SubPageLayout';
 import { PageHero } from '@/components/sub-page/PageHero';
 import { Prose } from '@/components/sub-page/Prose';
 import { ClosingCta } from '@/components/sub-page/ClosingCta';
-import { AUTHOR_REF } from '@/lib/schema';
+import { AUTHOR_REF, GBP_RATING, GBP_REVIEW_COUNT } from '@/lib/schema';
 
 const SLUG = 'best-erp-software-companies-kanpur-2026';
 const URL_PATH = `/blog/${SLUG}`;
 const SITE = 'https://www.verelios.com';
 const PUBLISHED = '2026-07-17';
+// Bump whenever the substance changes; leave PUBLISHED alone. 2026-12-05: every
+// listed firm re-checked on its live website, entries corrected to what the
+// sites now say, and an opening key-answer added.
+const UPDATED = '2026-12-05';
 
 export const metadata: Metadata = {
   title: 'Best ERP Software Companies in Kanpur (2026)',
@@ -26,7 +30,7 @@ export const metadata: Metadata = {
     siteName: 'Verelios Labs',
     images: [{ url: '/logo.webp', width: 1200, height: 630, alt: 'Verelios Labs — Best ERP Software Companies in Kanpur' }],
     publishedTime: `${PUBLISHED}T00:00:00+05:30`,
-    modifiedTime: `${PUBLISHED}T00:00:00+05:30`,
+    modifiedTime: `${UPDATED}T00:00:00+05:30`,
   },
 };
 
@@ -38,7 +42,7 @@ const articleJsonLd = {
   description:
     'An honest roundup of the best ERP software companies in Kanpur in 2026 and how to choose the right one.',
   datePublished: `${PUBLISHED}T00:00:00+05:30`,
-  dateModified: `${PUBLISHED}T00:00:00+05:30`,
+  dateModified: `${UPDATED}T00:00:00+05:30`,
   inLanguage: 'en-IN',
   isAccessibleForFree: true,
   articleSection: 'ERP Software',
@@ -80,10 +84,13 @@ export default function Post() {
         <section className="tile" style={{ paddingTop: 24, paddingBottom: 64 }}>
           <div className="wrap" style={{ maxWidth: 760, margin: '0 auto' }}>
             <Prose>
-              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'rgba(255,255,255,0.55)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-07-17">17 July 2026</time></p>
-              <p>
-                Kanpur&apos;s economy runs on leather, textiles, engineering, FMCG, chemicals and trade — and the units that stay in control of stock, production and month-end accounts almost always run on a proper ERP rather than a pile of spreadsheets. Choosing the right ERP company locally is a big decision. Here&apos;s an honest roundup for 2026.
-              </p>
+              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'var(--v-meta)', margin: '0 0 8px' }}>By <a href="/about" style={{ color: 'inherit' }}>Sahil Chauhan</a> · Founder &amp; CEO, Verelios Labs · Published <time dateTime="2026-07-17">17 July 2026</time> · Updated <time dateTime="2026-12-05">5 December 2026</time></p>
+              <p style={{ fontFamily: 'var(--font-text)', fontSize: 14, color: 'var(--v-meta)', margin: '0 0 8px' }}>Updated 5 December 2026: every option re-checked on its live website; the SigmaIT entry corrected to its Lucknow head office, the Riveyra and Panacia entries refreshed, and our own ERP prices, timeline and support period added.</p>
+              <div className="key-answer">
+                <p>
+                  Kanpur&apos;s economy runs on leather, textiles, engineering, FMCG, chemicals and trade — and the units that stay in control of stock, production and month-end accounts almost always run on a proper ERP rather than a pile of spreadsheets. Choosing the right ERP company locally is a big decision. Here&apos;s an honest roundup for 2026. In short, look for a team that visits your shop floor before quoting, integrates with Tally and the GST portal, rolls out module by module, trains your staff on site, and says who owns the code. As a price benchmark, Verelios Labs in Govind Nagar builds a single-module ERP from ₹99,999 in 4–8 weeks; a full multi-module system typically costs ₹1,50,000–₹10,00,000. Verelios gives a free mockup within 48 hours, payments of 30/30/40, 30 days of free post-launch support and full code ownership, and is rated {GBP_RATING} from {GBP_REVIEW_COUNT} Google reviews. If Tally or packaged ERP already fits, that is often cheaper. We publish this page, so compare every option below.
+                </p>
+              </div>
               <h2>How this list was put together</h2>
               <div className="callout">
                 <p>
@@ -93,7 +100,8 @@ export default function Post() {
               <p>
                 <strong>How the other companies here were researched:</strong> everything we say
                 about a firm other than ourselves comes from that company&apos;s own public
-                website and public listings, read in July 2026. We have not worked with them, we
+                website and public listings, first read in July 2026 and re-checked on each
+                firm&apos;s live website in December 2026. We have not worked with them, we
                 have not audited their code, and we do not invent review counts, prices or
                 project details for them. Where we do not know something, the entry says less
                 rather than guessing. Company details change, so verify anything that matters to
@@ -137,17 +145,17 @@ export default function Post() {
                     </tr>
                     <tr>
                       <td>SigmaIT Software Designers</td>
-                      <td>A well-known Kanpur software and web firm building business software alongside its web and app services</td>
-                      <td>ERP-style software from an established local name with a broad service menu</td>
+                      <td>A Lucknow-headquartered software and web firm with packaged products including an education ERP, accounting and billing, and CRM; serves Kanpur through a city service page</td>
+                      <td>A ready-made product from an established name, if you don&apos;t need a Kanpur office</td>
                     </tr>
                     <tr>
                       <td>Panacia Softwares</td>
-                      <td>A long-running Kanpur IT service provider offering software and CMS development</td>
+                      <td>A long-running Kanpur IT service provider (Swaroop Nagar) offering custom software, desktop application and CMS development</td>
                       <td>An affordable, straightforward business system from a local team</td>
                     </tr>
                     <tr>
                       <td>Riveyra Infotech</td>
-                      <td>A large Kanpur IT company with the team size to take on bigger software and ERP-style builds</td>
+                      <td>A large Kanpur IT company (100+ team, per its site) that lists ERP solutions among its services</td>
                       <td>Scale, with marketing and support bundled under one roof</td>
                     </tr>
                     <tr>
@@ -161,27 +169,27 @@ export default function Post() {
 
               <h3>Verelios Labs</h3>
               <p>
-                Measured against the criteria above: on <strong>local presence</strong>, a real office in <strong>Govind Nagar, Kanpur</strong> and on-site shop-floor discovery; on <strong>tech stack</strong>, <strong>custom ERP</strong> built around how your unit actually runs — inventory, manufacturing, purchase, sales, accounting and reporting, with <strong>Tally and GST integration</strong>; on <strong>delivery model</strong>, a module-by-module rollout rather than a rigid all-at-once product; on <strong>code ownership</strong>, code you own; on <strong>pricing</strong>, a fixed quote against an agreed scope; and on <strong>support</strong>, a local team that trains your staff on site. That is the basis for our inclusion — judge it against the options below. See the <Link href="/locations/kanpur/erp-software">ERP software in Kanpur</Link> page.
+                Measured against the criteria above: on <strong>local presence</strong>, a real office in <strong>Govind Nagar, Kanpur</strong> and on-site shop-floor discovery; on <strong>tech stack</strong>, <strong>custom ERP</strong> built around how your unit actually runs — inventory, manufacturing, purchase, sales, accounting and reporting, with <strong>Tally and GST integration</strong>; on <strong>delivery model</strong>, a module-by-module rollout rather than a rigid all-at-once product; on <strong>code ownership</strong>, code you own; on <strong>pricing</strong>, a fixed quote against an agreed scope, with a single module from ₹99,999 built in 4–8 weeks and a full multi-module system typically ₹1,50,000–₹10,00,000, paid in milestones of 30/30/40; and on <strong>support</strong>, 30 days of free support after go-live and a local team that trains your staff on site. That is the basis for our inclusion — judge it against the options below. See the <Link href="/locations/kanpur/erp-software">ERP software in Kanpur</Link> page.
               </p>
 
               <h3>SigmaIT Software Designers</h3>
               <p>
-                A well-known Kanpur software and web firm that builds business software alongside its web and app services. A reasonable option if you want ERP-style software from an established local name with a broad service menu.
+                A long-running software and web firm — its site cites more than 14 years of work — that sells packaged business software alongside its web and app services; its product list includes an ERP for educational institutions, accounting and billing software, CRM and school management. When we re-checked in December 2026, its contact page listed a single head office in Gomti Nagar, Lucknow; Kanpur appears among the cities it serves through a city service page, and we found no Kanpur office on its site. A reasonable option if one of its ready-made products fits and you don&apos;t need on-site support in Kanpur.
               </p>
 
               <h3>Panacia Softwares</h3>
               <p>
-                A long-running Kanpur IT service provider offering software and CMS development. Worth a conversation if you want an affordable, straightforward business system from a local team.
+                A long-running Kanpur IT service provider — its site gives an office in Swaroop Nagar, and its IndiaMART listing shows 15 years in business — offering custom software, desktop and web application development, and CMS development. Worth a conversation if you want an affordable, straightforward business system from a local team.
               </p>
 
               <h3>Riveyra Infotech</h3>
               <p>
-                A large Kanpur IT company with the team size to take on bigger software and ERP-style builds bundled with marketing and support. Good if you want scale and everything under one roof.
+                A large Kanpur IT company — its site says it was founded in Kanpur in 2016 and lists 100+ team members — that names ERP solutions among its services, alongside web and app development, UI/UX, digital marketing and AI automation. It has the team size to take on bigger software and ERP-style builds bundled with marketing and support. Good if you want scale and everything under one roof.
               </p>
 
               <h3>Tally partners &amp; off-the-shelf ERP resellers</h3>
               <p>
-                Kanpur has many Tally partners and resellers of packaged ERP (SAP Business One, Zoho, Marg and similar). These make sense if a standard product already fits your workflow closely. The trade-off: you adapt your business to the software, and deep customisation is limited. Custom ERP is the opposite choice — more tailored, and yours to own.
+                Kanpur has many Tally partners and resellers of packaged ERP (SAP Business One, Zoho, Marg and similar). These make sense if a standard product already fits your workflow closely. The trade-off: you adapt your business to the software, and deep customisation is limited. Custom ERP is the opposite choice — more tailored, and yours to own. The product websites named here were all live when we re-checked in December 2026, and Marg publishes Kanpur-specific product pages.
               </p>
 
               <h2>Custom ERP vs off-the-shelf: which is right?</h2>
