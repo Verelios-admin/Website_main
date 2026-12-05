@@ -136,10 +136,11 @@ export function Hero() {
           <li>{CHECK}Usually replies in under an hour</li>
         </ul>
 
-        {/* The former hero lead, kept word for word: it is the homepage's entity
-            line for Google and AI search (who we are, where, for whom). */}
+        {/* Owner-approved rewrite (2026-12-05): India-wide, no city name on screen.
+            Kanpur stays where Google reads it by design — <title>, meta description,
+            LocalBusiness JSON-LD address and the visible footer address. */}
         <p className="v3-hero-about">
-          Verelios Labs is a Govind Nagar, Kanpur–based studio of website, app and custom software developers — building for local Kanpur businesses and founders across India who need to move now, not next quarter.
+          Verelios Labs designs and builds websites, apps, custom software and AI tools for businesses and founders across India who need to move now, not next quarter.
         </p>
       </div>
 
