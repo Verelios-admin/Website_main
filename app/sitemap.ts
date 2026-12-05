@@ -33,7 +33,9 @@ const PAGES: Array<{ path: string; lastmod: string; priority: number }> = [
   // 2026-10-28 (Phase 16): entity line + schema now name the AI consultancy; NAP fixed.
   // 2026-11-19: free-support terms (7 days websites/apps, 30 days software) restated in
   // the FAQ, pricing and "why us" copy. The same change moved /services and /about.
-  { path: '/', lastmod: '2026-11-19', priority: 1.0 },
+  // 2026-12-05: redesign v3 — new H1 ("The AI-first software studio."), hero copy and the
+  // "Four ways to work with us" section.
+  { path: '/', lastmod: '2026-12-05', priority: 1.0 },
 
   // Service pages (national intent: "… in India").
   { path: '/services', lastmod: '2026-11-19', priority: 0.8 },
